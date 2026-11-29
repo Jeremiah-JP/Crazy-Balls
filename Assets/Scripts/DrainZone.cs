@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//[RequireComponent(typeof(Collider2D))]
+[RequireComponent(typeof(Collider2D))]
 public class DrainZone : MonoBehaviour
 {
     void Awake()
@@ -10,6 +10,8 @@ public class DrainZone : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent(out Ball ball)) ball.Break();
+        if (!other.TryGetComponent(out Ball ball)) return;
+        GameManager.Instance.ReportLanding(ball.transform.position);
+        ball.Break();
     }
 }

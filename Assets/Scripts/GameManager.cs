@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     readonly List<Ball> balls = new List<Ball>();
     readonly List<Ball> stepBuffer = new List<Ball>();
     bool goalReached;
+    bool landedThisShot;
+    Vector2 landingPoint;
 
     void Awake()
     {
@@ -64,6 +66,7 @@ public class GameManager : MonoBehaviour
     {
         if (State != GameState.Aiming || ShotsLeft <= 0) return false;
         ShotsLeft--;
+        landedThisShot = false;
         State = GameState.Running;
         launcher.Fire(direction);
         RefreshUI();
@@ -88,6 +91,13 @@ public class GameManager : MonoBehaviour
         goalReached = true;
     }
 
+    public void ReportLanding(Vector2 point)
+    {
+        if (State != GameState.Running || landedThisShot) return;
+        landedThisShot = true;
+        landingPoint = point;
+    }
+
     void CheckEnd()
     {
         if (goalReached)
@@ -101,6 +111,7 @@ public class GameManager : MonoBehaviour
             {
                 State = GameState.Aiming;
                 FastForward = false;
+                if (landedThisShot) launcher.MoveTo(landingPoint.x);
                 launcher.ShowIdle(true);
             }
             else
@@ -114,13 +125,13 @@ public class GameManager : MonoBehaviour
     {
         State = GameState.Won;
         int used = shotsPerLevel - ShotsLeft;
-        //ShowResult($"Level clear!\nShots used: {used} of {shotsPerLevel}", true);
+        ShowResult($"Level clear!\nShots used: {used} of {shotsPerLevel}", true);
     }
 
     void Lose()
     {
         State = GameState.Lost;
-      //  ShowResult("Out of shots.\nTry a different angle.", false);
+        ShowResult("Out of shots.\nTry a different angle.", false);
     }
 
     void ShowResult(string message, bool won)
