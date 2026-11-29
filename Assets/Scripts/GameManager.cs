@@ -4,47 +4,37 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public enum GameState { Setup, Running, Won, Lost }
+public enum GameState { Aiming, Running, Won, Lost }
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    static int carriedMoney = -1;
-
     public Ball ballPrefab;
     public Launcher launcher;
-    public HandUI hand;
-    public int startingMoney = 5;
-    public int clearReward = 3;
-    public int moneyPerLeftoverBall = 1;
+    [Min(1)] public int shotsPerLevel = 3;
     public int maxBalls = 300;
     public int fastForwardSteps = 3;
 
-    public TMP_Text moneyText;
     public TMP_Text ballsText;
-    public TMP_Text targetText;
+    public TMP_Text shotsText;
     public TMP_Text resultText;
     public GameObject resultPanel;
-    public Button launchButton;
     public Button nextButton;
 
-    public GameState State { get; private set; } = GameState.Setup;
-    public int Money { get; private set; }
+    public GameState State { get; private set; } = GameState.Aiming;
+    public int ShotsLeft { get; private set; }
     public bool FastForward { get; set; }
 
     readonly List<Ball> balls = new List<Ball>();
     readonly List<Ball> stepBuffer = new List<Ball>();
-    readonly List<Target> targets = new List<Target>();
-    int moneyAtLevelStart;
+    bool goalReached;
 
     void Awake()
     {
         Instance = this;
         Physics2D.simulationMode = SimulationMode2D.Script;
-        Money = carriedMoney >= 0 ? carriedMoney : startingMoney;
-        moneyAtLevelStart = Money;
-        targets.AddRange(FindObjectsByType<Target>(FindObjectsSortMode.None));
+        ShotsLeft = shotsPerLevel;
         if (resultPanel) resultPanel.SetActive(false);
     }
 
@@ -70,20 +60,12 @@ public class GameManager : MonoBehaviour
         RefreshUI();
     }
 
-    public void Launch()
+    public bool Fire(Vector2 direction)
     {
-        if (State != GameState.Setup) return;
-        if (SetupInput.Instance) SetupInput.Instance.ClearAll();
+        if (State != GameState.Aiming || ShotsLeft <= 0) return false;
+        ShotsLeft--;
         State = GameState.Running;
-        launcher.Begin();
-        if (launchButton) launchButton.interactable = false;
-        RefreshUI();
-    }
-
-    public bool TrySpend(int amount)
-    {
-        if (amount > Money) return false;
-        Money -= amount;
+        launcher.Fire(direction);
         RefreshUI();
         return true;
     }
@@ -101,34 +83,44 @@ public class GameManager : MonoBehaviour
         balls.Remove(ball);
     }
 
-    public void OnTargetChanged()
+    public void ReachGoal()
     {
-        RefreshUI();
+        goalReached = true;
     }
 
     void CheckEnd()
     {
-        if (targets.TrueForAll(t => t.Destroyed))
+        if (goalReached)
         {
             Win();
             return;
         }
-        if (launcher.Finished && balls.Count == 0) Lose();
+        if (launcher.Finished && balls.Count == 0)
+        {
+            if (ShotsLeft > 0)
+            {
+                State = GameState.Aiming;
+                FastForward = false;
+                launcher.ShowIdle(true);
+            }
+            else
+            {
+                Lose();
+            }
+        }
     }
 
     void Win()
     {
         State = GameState.Won;
-        int leftover = balls.Count;
-        int earned = clearReward + leftover * moneyPerLeftoverBall;
-        Money += earned;
-        ShowResult($"Level clear!\nLeftover balls: {leftover}\n+${earned}", true);
+        int used = shotsPerLevel - ShotsLeft;
+        //ShowResult($"Level clear!\nShots used: {used} of {shotsPerLevel}", true);
     }
 
     void Lose()
     {
         State = GameState.Lost;
-        ShowResult($"Out of balls.\n{RemainingHealth()} hits left.", false);
+      //  ShowResult("Out of shots.\nTry a different angle.", false);
     }
 
     void ShowResult(string message, bool won)
@@ -141,30 +133,19 @@ public class GameManager : MonoBehaviour
 
     public void Retry()
     {
-        carriedMoney = moneyAtLevelStart;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void NextLevel()
     {
-        carriedMoney = Money;
         int next = SceneManager.GetActiveScene().buildIndex + 1;
         if (next < SceneManager.sceneCountInBuildSettings) SceneManager.LoadScene(next);
         else SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    int RemainingHealth()
-    {
-        int total = 0;
-        foreach (var t in targets) total += Mathf.Max(0, t.health);
-        return total;
-    }
-
     public void RefreshUI()
     {
-        if (moneyText) moneyText.text = "$" + Money;
-        if (ballsText) ballsText.text = State == GameState.Setup ? launcher.ballCount.ToString() : (balls.Count + launcher.RemainingToFire).ToString();
-        if (targetText) targetText.text = RemainingHealth().ToString();
-        if (hand) hand.RefreshAffordability(Money, State == GameState.Setup);
+        if (ballsText) ballsText.text = State == GameState.Running ? (balls.Count + launcher.RemainingToFire).ToString() : launcher.ballCount.ToString();
+        if (shotsText) shotsText.text = ShotsLeft.ToString();
     }
 }

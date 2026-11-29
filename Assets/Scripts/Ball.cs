@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+using static Unity.Collections.AllocatorManager;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
 public class Ball : MonoBehaviour
@@ -41,12 +41,6 @@ public class Ball : MonoBehaviour
         return passedGates.Add(gate);
     }
 
-    public void Boost(float multiplier)
-    {
-        rb.linearVelocity *= multiplier;
-        ClampSpeed();
-    }
-
     public void Step(float dt)
     {
         if (broken) return;
@@ -70,11 +64,8 @@ public class Ball : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (broken) return;
-        if (collision.collider.TryGetComponent(out Target target))
-        {
-            target.Hit();
-            Break();
-        }
+        Block block = collision.collider.GetComponentInParent<Block>();
+        if (block) block.Hit();
     }
 
     public void Break()

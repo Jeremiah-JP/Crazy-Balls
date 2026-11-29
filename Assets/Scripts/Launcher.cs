@@ -1,14 +1,18 @@
 using UnityEngine;
 
-public class Launcher : MonoBehaviour, IUpgradeable
+public class Launcher : MonoBehaviour
 {
-    public int ballCount = 20;
+    [Min(1)] public int ballCount = 2;
     public float launchSpeed = 12f;
     public float interval = 0.08f;
-    public Transform muzzle;
-    public GameObject highlight;
+    public float ballRadius = 0.1f;
+    public Transform idleBalls;
+    public float maxPullDistance = 0.6f;
 
-    public bool Finished { get; private set; }
+    public bool Finished { get; private set; } = true;
+    public Vector2 AimDirection { get; private set; } = Vector2.up;
+    public Vector3 MuzzlePosition => transform.position;
+    public int RemainingToFire => firing ? ballCount - fired : 0;
 
     bool firing;
     int fired;
@@ -16,25 +20,44 @@ public class Launcher : MonoBehaviour, IUpgradeable
 
     void Awake()
     {
-        SetHighlight(false);
+        ResetPull();
+        ShowIdle(true);
     }
 
-    public void Begin()
+    public void SetAim(Vector2 direction, float pull01)
     {
+        AimDirection = direction.normalized;
+        if (idleBalls) idleBalls.position = transform.position - (Vector3)(AimDirection * maxPullDistance * Mathf.Clamp01(pull01));
+    }
+
+    public void ResetPull()
+    {
+        if (idleBalls) idleBalls.position = transform.position;
+    }
+
+    public void ShowIdle(bool on)
+    {
+        if (idleBalls) idleBalls.gameObject.SetActive(on);
+    }
+
+    public void Fire(Vector2 direction)
+    {
+        AimDirection = direction.normalized;
+        ResetPull();
+        ShowIdle(false);
         firing = true;
         fired = 0;
         timer = 0f;
-        Finished = ballCount <= 0;
+        Finished = false;
     }
 
     public void Tick(float dt)
     {
         if (!firing) return;
         timer -= dt;
-        Vector3 origin = muzzle ? muzzle.position : transform.position;
         while (timer <= 0f && fired < ballCount)
         {
-            GameManager.Instance.SpawnBall(origin, (Vector2)transform.up * launchSpeed, null);
+            GameManager.Instance.SpawnBall(MuzzlePosition, AimDirection * launchSpeed, null);
             fired++;
             timer += interval;
         }
@@ -43,22 +66,5 @@ public class Launcher : MonoBehaviour, IUpgradeable
             firing = false;
             Finished = true;
         }
-    }
-
-    public int RemainingToFire => ballCount - fired;
-
-    public bool CanApply(CardData card)
-    {
-        return card.effect == CardEffect.LauncherExtraBalls;
-    }
-
-    public void Apply(CardData card)
-    {
-        ballCount += Mathf.RoundToInt(card.value);
-    }
-
-    public void SetHighlight(bool on)
-    {
-        if (highlight) highlight.SetActive(on);
     }
 }
