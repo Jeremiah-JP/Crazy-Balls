@@ -13,7 +13,7 @@ public class Gate : MonoBehaviour
     void Awake()
     {
         GetComponent<Collider2D>().isTrigger = true;
-        if (label) label.text = "×" + multiplier;
+        if (label) label.text = "x" + multiplier;
         if (body) body.color = color;
     }
 

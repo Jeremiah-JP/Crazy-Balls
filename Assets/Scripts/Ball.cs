@@ -38,7 +38,7 @@ public class Ball : MonoBehaviour
 
     public bool TryPass(Gate gate)
     {
-        return passedGates.Add(gate);
+        return !broken && passedGates.Add(gate);
     }
 
     public void Step(float dt)
@@ -68,11 +68,14 @@ public class Ball : MonoBehaviour
         if (block) block.Hit();
     }
 
-    public void Break()
+    public void Break() => TryConsume();
+
+    public bool TryConsume()
     {
-        if (broken) return;
+        if (broken) return false;
         broken = true;
         GameManager.Instance.UnregisterBall(this);
         Destroy(gameObject);
+        return true;
     }
 }
