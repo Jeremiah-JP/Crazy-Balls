@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
 
     readonly List<Ball> balls = new List<Ball>();
     readonly List<Ball> stepBuffer = new List<Ball>();
+    readonly List<Gate> crossingGates = new List<Gate>();
     bool goalReached;
     bool landedThisShot;
     Vector2 landingPoint;
@@ -56,12 +57,34 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < steps && State == GameState.Running; i++)
         {
             launcher.Tick(dt);
-            Physics2D.Simulate(dt);
-            if (State != GameState.Running) break;
             stepBuffer.Clear();
             stepBuffer.AddRange(balls);
-            foreach (var b in stepBuffer) if (b) b.Step(dt);
+            foreach (var ball in stepBuffer) ball.BeginStep();
+            Physics2D.Simulate(dt);
+            if (State != GameState.Running) break;
+            foreach (var ball in stepBuffer)
+            {
+                foreach (var gate in crossingGates) gate.CheckCrossing(ball);
+                ball.Step(dt);
+            }
             CheckEnd();
+        }
+        // Reset after the physics step has finished dispatching collision callbacks.
+        if (puzzle && puzzle.IsTestRun && State != GameState.Running)
+        {
+            puzzle.FinishTest(State == GameState.Won, RemainingBalls);
+            foreach (var ball in balls)
+            {
+                ball.gameObject.SetActive(false);
+                Destroy(ball.gameObject);
+            }
+            balls.Clear();
+            stepBuffer.Clear();
+            launcher.ResetAfterTest();
+            ShotsLeft = 1;
+            FastForward = false;
+            goalReached = false;
+            State = GameState.Aiming;
         }
         RefreshUI();
     }
@@ -70,7 +93,17 @@ public class GameManager : MonoBehaviour
     {
         if (State != GameState.Aiming || ShotsLeft <= 0) return false;
         if (puzzle && launcher.ballCount <= 0) return false;
-        if (puzzle) direction = puzzle.launchDirection;
+        if (puzzle)
+        {
+            crossingGates.Clear();
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+                foreach (var gate in root.GetComponentsInChildren<Gate>())
+                    if (gate.isActiveAndEnabled && gate.multiplier > 1)
+                    {
+                        gate.PrepareCrossings();
+                        crossingGates.Add(gate);
+                    }
+        }
         ShotsLeft--;
         landedThisShot = false;
         State = GameState.Running;
@@ -97,7 +130,7 @@ public class GameManager : MonoBehaviour
         if (State == GameState.Running && puzzle && puzzle.AllCleared)
         {
             State = GameState.Won;
-            ShowResult(puzzle.Clear(RemainingBalls), true);
+            if (!puzzle.IsTestRun) ShowResult(puzzle.Clear(RemainingBalls), true);
         }
     }
 
@@ -148,7 +181,7 @@ public class GameManager : MonoBehaviour
         State = GameState.Lost;
         if (puzzle)
         {
-            ShowResult("Out of balls\nTry a different layout.", false);
+            if (!puzzle.IsTestRun) ShowResult("Out of balls\nTry a different layout.", false);
             return;
         }
         ShowResult("Out of shots.\nTry a different angle.", false);

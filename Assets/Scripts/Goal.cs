@@ -1,17 +1,36 @@
 using TMPro;
 using UnityEngine;
 
+[ExecuteAlways, SelectionBase]
 [RequireComponent(typeof(Collider2D))]
 public class Goal : MonoBehaviour
 {
-    [Min(1)] public int health = 1;
+    [InspectorName("Target Health"), Range(1, 500)] public int health = 1;
     public TMP_Text label;
+
+    int initialHealth;
+
+    public void RestoreHealth()
+    {
+        health = initialHealth;
+        gameObject.SetActive(true);
+        RefreshLabel();
+    }
 
     void Awake()
     {
+        if (!Application.isPlaying) return;
+        initialHealth = health;
         GetComponent<Collider2D>().isTrigger = true;
         RefreshLabel();
     }
+
+#if UNITY_EDITOR
+    void Update()
+    {
+        if (!Application.isPlaying && label && label.text != health.ToString()) RefreshLabel();
+    }
+#endif
 
     void OnTriggerEnter2D(Collider2D other)
     {

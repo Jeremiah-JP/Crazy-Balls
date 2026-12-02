@@ -73,8 +73,9 @@ public class BoardSetup : MonoBehaviour
         {
             var t = hits[i].transform;
             bool gate = t.TryGetComponent<Gate>(out _);
-            bool pinned = System.Array.IndexOf(reflectors, t) >= 0;
-            if (!gate && !pinned && System.Array.IndexOf(movableObstacles, t) < 0) continue;
+            var piece = t.GetComponent<BuilderReflector>();
+            bool pinned = piece ? piece.pinned : System.Array.IndexOf(reflectors, t) >= 0;
+            if (!gate && !pinned && !piece && System.Array.IndexOf(movableObstacles, t) < 0) continue;
             Select(t);
             grabOffset = (Vector2)t.position - point;
             // Treat the middle of a thin gate as a grip and both ends as handles.

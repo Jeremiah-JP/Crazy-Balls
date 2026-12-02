@@ -1,21 +1,28 @@
 # Crazy Balls
 
-Open `Assets/Scenes/Level 1.unity` and press Play. The three numbered scenes form one run.
+Open `Assets/Scenes/Level 1.unity` and press Play to start the three-level campaign with 20 balls and $4.
 
 ## How to play
 
-- Start with six balls and $4. Buy a green ×2 gate for $4. Drag its middle to move it, or drag either end to turn it.
-- On a turquoise obstacle, drag the central cross to move the piece and drag its rim to rotate it. A blue-violet piece with a round pin turns about its center. Gray obstacles are fixed. Select any adjustable piece to use Q/E or the turn buttons.
-- Launch releases the ball supply in the marked direction and locks the layout. Each gate doubles an incoming ball once. Balls rebound off the actual edges of the triangles and stars.
-- A gold target displays its remaining health. Each hit consumes one ball and one health. Balls that reach the red drain disappear. The existing ball lifetime also ends stray shots.
-- Clearing the last target immediately banks all active and queued balls and awards $4. Unspent funds carry forward. Retry restores the resources and layout from entry into that level. A clear with zero survivors offers Retry so the player can bring balls forward. Restart run returns to Level 1 with six balls and $4.
+- The mint arrow at the shooter's muzzle shows its initial firing direction. The count below the shooter shows how many balls are queued.
+- Spend $4 on a ×2 gate. Drag the middle to move it or an end to rotate it. A ball splits each time its center crosses the face, in either direction. Route balls away from the gate and back through it to build a chain.
+- Drag a turquoise obstacle by its center to move it or by its rim to turn it. Pinned reflectors rotate around their centers. Gray bumpers are fixed during setup.
+- **Test Run** rehearses the current layout. When it ends, the board shows the outcome and restores balls, targets and breakaway blocks. Purchased gates, placement, angles and available funds carry over to your next attempt. You can test as often as you like.
+- **Launch** commits the shot and locks the layout. Each hit on a pink core consumes one ball and removes one health. The bottom drain consumes balls. Crossing an orange fire gate gives a ball its fire trail for five seconds.
+- Clearing the last target banks the remaining balls and grants $4. Retry restores the resources from the start of the current level. If a clear leaves zero balls before the final level, retry to carry some forward.
 
-## Level design and example routes
+## Campaign
 
-| Level | Puzzle | Example setup |
+| Level | Target health | Example route |
 | --- | --- | --- |
-| 1 · Wedge Shot | An 8-health target sits high behind a fixed triangle. | Double the stream before the loose wedge. Slide the wedge into the stream and tilt its long face upward to bank over the guard. |
-| 2 · Star Bank | The 6-health target sits below the incoming lane, back toward the launcher. | Put the gates before the star, then turn the pinned star until a face sends balls back down the board. Two left turns from its initial angle work. |
-| 3 · The Fork | A fixed star divides the approach to two 3-health targets. | Place the narrow gate first and the wide gate second. Use the movable wedge for the upper bank and adjust the pinned triangle for the lower lane. |
+| 1 · Wedge Shot | 24 | Buy a gate and move it across the starting stream. Turn the loose triangle to about 8° and slide its center near (−1.3, −0.4) for an upward bank. |
+| 2 · Star Bank | 16 | Put both gates before the pinned star and turn the star to about 48° to bank back toward the target. |
+| 3 · The Fork | 8 each | Split the stream before the center star. Use the movable wedge for the upper route and the pinned triangle for the lower route. |
 
-The numbered scenes share the existing launcher, balls, physics materials and gate shop. The two bumper silhouettes are defined in `Assets/Sprites`.
+## Build a level
+
+1. Open `Assets/Scenes/Level Builder.unity`. Use **File → Save As** to name your level. The template includes boundaries, bottom drain, shop, controls, results and a playable example.
+2. Drag pieces from `Assets/Prefabs/Level Builder` into Scene view. Use Unity's ordinary Move, Rotate and Scale tools. Keep one **Shooter** in the scene. To replace it, delete the example and drop in the prefab. Rotate it on Z in Edit Mode to set the firing direction. Entering Play Mode locks that heading, including during setup.
+3. Select the **Shooter** and adjust **Launcher → Starting Balls** in the Inspector. Select each **Numbered Target** and adjust **Goal → Target Health**. Both values have sliders and numeric inputs. Active targets and a replacement shooter are found when play starts.
+4. Choose **Fixed Triangle**, **Movable Triangle** or **Pinned Star** to determine what the player can change during setup. **Double Gate** adds a free gate to the starting board. Purchased gates use the existing shop.
+5. Save and press Play. **Play again** and **Retry** reload this standalone board with its own starting resources.

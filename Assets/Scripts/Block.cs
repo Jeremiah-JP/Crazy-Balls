@@ -19,6 +19,13 @@ public class Block : MonoBehaviour
         Refresh();
     }
 
+    public void RestoreHealth()
+    {
+        health = maxHealth;
+        gameObject.SetActive(true);
+        Refresh();
+    }
+
     public void Hit()
     {
         if (Destroyed) return;
