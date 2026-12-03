@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static Unity.Collections.AllocatorManager;
+
 
 [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
 public class Ball : MonoBehaviour
@@ -14,12 +14,16 @@ public class Ball : MonoBehaviour
     bool broken;
     readonly HashSet<Gate> passedGates = new HashSet<Gate>();
 
+    public Vector2 PreviousPosition { get; private set; }
+    public float Radius { get; private set; }
+    public void BeginStep() => PreviousPosition = rb.position;
     public Rigidbody2D Body => rb;
     public IEnumerable<Gate> PassedGates => passedGates;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        Radius = GetComponent<CircleCollider2D>().bounds.extents.x;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
     }
@@ -36,9 +40,11 @@ public class Ball : MonoBehaviour
         rb.linearVelocity = velocity;
     }
 
+    public void LeaveGate(Gate gate) => passedGates.Remove(gate);
+
     public bool TryPass(Gate gate)
     {
-        return passedGates.Add(gate);
+        return !broken && passedGates.Add(gate);
     }
 
     public void Step(float dt)
@@ -68,11 +74,14 @@ public class Ball : MonoBehaviour
         if (block) block.Hit();
     }
 
-    public void Break()
+    public void Break() => TryConsume();
+
+    public bool TryConsume()
     {
-        if (broken) return;
+        if (broken) return false;
         broken = true;
         GameManager.Instance.UnregisterBall(this);
         Destroy(gameObject);
+        return true;
     }
 }

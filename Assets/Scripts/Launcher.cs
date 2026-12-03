@@ -5,8 +5,8 @@ public enum FireMode { Stream, Burst, FromEachBall }
 
 public class Launcher : MonoBehaviour
 {
-    [Header("Debug")]
-    [Min(1)] public int ballCount = 2;
+    [Header("Ball supply")]
+    [InspectorName("Starting Balls"), Range(1, 300)] public int ballCount = 2;
     public FireMode fireMode = FireMode.Stream;
     public float burstSpread = 10f;
     public bool moveToLanding = true;
@@ -32,9 +32,12 @@ public class Launcher : MonoBehaviour
 
     public bool Finished { get; private set; } = true;
     public Vector2 AimDirection { get; private set; } = Vector2.up;
-    public Vector3 MuzzlePosition => transform.position;
+    public Transform muzzle;
+    public Vector3 MuzzlePosition => muzzle ? muzzle.position : transform.position;
     public int RemainingToFire => firing ? ballCount - fired : 0;
 
+    Quaternion sceneRotation;
+    bool headingLocked;
     bool firing;
     int fired;
     float timer;
@@ -44,6 +47,7 @@ public class Launcher : MonoBehaviour
 
     void Awake()
     {
+        sceneRotation = transform.rotation;
         BuildIdleBalls();
         ResetPull();
         ShowIdle(true);
@@ -56,6 +60,20 @@ public class Launcher : MonoBehaviour
         p.x = Mathf.MoveTowards(p.x, targetX, slideSpeed * Time.deltaTime);
         transform.position = p;
         if (Mathf.Approximately(p.x, targetX)) sliding = false;
+    }
+
+    public void LockSceneHeading()
+    {
+        headingLocked = true;
+        AimDirection = sceneRotation * Vector3.right;
+        transform.rotation = sceneRotation;
+        ResetPull();
+    }
+
+    void LateUpdate()
+    {
+        if (headingLocked && transform.rotation != sceneRotation)
+            transform.rotation = sceneRotation;
     }
 
     public void MoveTo(float x)
@@ -87,6 +105,7 @@ public class Launcher : MonoBehaviour
 
     public void SetAim(Vector2 direction, float pull01)
     {
+        if (headingLocked) return;
         AimDirection = direction.normalized;
         if (idleBalls) idleBalls.position = transform.position - (Vector3)(AimDirection * maxPullDistance * Mathf.Clamp01(pull01));
     }
@@ -103,7 +122,7 @@ public class Launcher : MonoBehaviour
 
     public void Fire(Vector2 direction)
     {
-        AimDirection = direction.normalized;
+        if (!headingLocked) AimDirection = direction.normalized;
         sliding = false;
         ResetPull();
         CollectSpawnPoints();
@@ -112,6 +131,13 @@ public class Launcher : MonoBehaviour
         fired = 0;
         timer = 0f;
         Finished = false;
+    }
+
+    public void ResetAfterTest()
+    {
+        firing = false;
+        Finished = true;
+        ShowIdle(true);
     }
 
     void CollectSpawnPoints()
@@ -124,6 +150,8 @@ public class Launcher : MonoBehaviour
     public void Tick(float dt)
     {
         if (!firing) return;
+        if (headingLocked && transform.rotation != sceneRotation)
+            transform.rotation = sceneRotation;
 
         if (fireMode == FireMode.Stream)
         {
