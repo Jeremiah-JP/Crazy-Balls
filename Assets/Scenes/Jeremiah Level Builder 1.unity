@@ -12458,7 +12458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Drag the cross to move.   /   Drag an edge to turn.   /   Gray pieces are fixed.
+  m_text: Drag the cross to move.   /   Drag an edge to turn.   /   Brown pieces are fixed.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8d1ce7b5da72e5a44a6bd8f0c62dd5c0, type: 2}
   m_sharedMaterial: {fileID: 5058034706063128934, guid: 8d1ce7b5da72e5a44a6bd8f0c62dd5c0, type: 2}
