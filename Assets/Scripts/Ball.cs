@@ -19,6 +19,10 @@ public class Ball : MonoBehaviour
     public void BeginStep() => PreviousPosition = rb.position;
     public Rigidbody2D Body => rb;
     public IEnumerable<Gate> PassedGates => passedGates;
+    
+    //Particle system varibles
+    [SerializeField] private ParticleSystem bounceParticles;
+    private ParticleSystem bounceParticlesInstance;
 
     void Awake()
     {
@@ -70,6 +74,9 @@ public class Ball : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (broken) return;
+        
+        SpawnBounceParticles(collision); //Spawns bounce particles
+        
         Block block = collision.collider.GetComponentInParent<Block>();
         if (block) block.Hit();
     }
@@ -83,5 +90,19 @@ public class Ball : MonoBehaviour
         GameManager.Instance.UnregisterBall(this);
         Destroy(gameObject);
         return true;
+    }
+    
+    //Particle spawn
+    private void SpawnBounceParticles(Collision2D collision)
+    {
+        //Defense
+        if (!bounceParticles || collision.contactCount == 0) return;
+        
+        //Angle math
+        ContactPoint2D contact = collision.GetContact(0);
+        float angle = Mathf.Atan2(contact.normal.y, contact.normal.x) * Mathf.Rad2Deg - 90f;
+        
+        //Particle spawn
+        bounceParticlesInstance = Instantiate(bounceParticles, contact.point, Quaternion.Euler(0f,0f,angle));
     }
 }
