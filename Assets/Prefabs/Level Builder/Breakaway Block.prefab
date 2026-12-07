@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6232457256374845369}
   - component: {fileID: 4910344722936834567}
+  - component: {fileID: 2267842765071324198}
   m_Layer: 0
   m_Name: Breakaway Block
   m_TagString: Untagged
@@ -50,6 +51,20 @@ MonoBehaviour:
   body: {fileID: 4778913079874026651}
   fullColor: {r: 0.5372549, g: 0.59607846, b: 0.6627451, a: 1}
   lowColor: {r: 0.3254902, g: 0.38039216, b: 0.45490196, a: 1}
+--- !u!114 &2267842765071324198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173758518265959796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleColor: {r: 0.5372549, g: 0.59607846, b: 0.65882355, a: 1}
+  particleSize: 0.09
 --- !u!1 &1510200810980227426
 GameObject:
   m_ObjectHideFlags: 0

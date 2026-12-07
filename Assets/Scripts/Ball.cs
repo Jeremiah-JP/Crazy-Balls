@@ -104,5 +104,18 @@ public class Ball : MonoBehaviour
         
         //Particle spawn
         bounceParticlesInstance = Instantiate(bounceParticles, contact.point, Quaternion.Euler(0f,0f,angle));
+        
+        //Getting color and particle size from Surface being bounced on
+        SurfaceEffect surface = collision.collider.GetComponentInParent<SurfaceEffect>();
+            if (surface) //if the surface (e.g. wall, block) has a surface effect
+            {
+                //applies custom effect properties
+                var main = bounceParticlesInstance.main;
+                main.startColor = surface.particleColor;
+                main.startSize = surface.particleSize;
+            }
+        
+        //Plays particle effect
+        bounceParticlesInstance.Play();
     }
 }

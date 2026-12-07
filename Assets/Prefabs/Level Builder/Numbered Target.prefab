@@ -764,6 +764,7 @@ GameObject:
   - component: {fileID: 7560605352665861580}
   - component: {fileID: 5442909404164477786}
   - component: {fileID: 7416949307862553509}
+  - component: {fileID: 3938622839718395947}
   m_Layer: 0
   m_Name: Numbered Target
   m_TagString: Untagged
@@ -925,3 +926,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreMeter
   fill: {fileID: 6457334316732022675}
+--- !u!114 &3938622839718395947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7531873077244488512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleColor: {r: 0.9294118, g: 0.52156866, b: 0.5529412, a: 1}
+  particleSize: 0.1

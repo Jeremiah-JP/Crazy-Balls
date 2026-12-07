@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7197292538330178855}
   - component: {fileID: 10828013790083182}
   - component: {fileID: 523144238120983931}
+  - component: {fileID: 9052841092782240986}
   m_Layer: 0
   m_Name: Fixed Triangle
   m_TagString: Untagged
@@ -156,3 +157,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8b481c402a8c4de5b92c224507029ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSelectionRoot
+--- !u!114 &9052841092782240986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3906164013402859211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleColor: {r: 0.2627451, g: 0.35686275, b: 0.4431373, a: 1}
+  particleSize: 0.075
