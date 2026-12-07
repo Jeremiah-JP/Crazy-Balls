@@ -26,10 +26,12 @@ public class Block : MonoBehaviour
         Refresh();
     }
 
-    public void Hit()
+    public void Hit() => Hit(1);
+
+    public void Hit(int damage)
     {
         if (Destroyed) return;
-        health--;
+        health = Mathf.Max(0, health - damage);
         Refresh();
         if (Destroyed) gameObject.SetActive(false);
     }

@@ -14,6 +14,13 @@ public class PuzzleBoard : MonoBehaviour
     public int gatePrice = 4;
     public int clearReward = 4;
     public Gate gateTemplate;
+    public Gate splitterTemplate;
+    [Min(0)] public int splitterPrice = 2;
+    public Button buySplitterButton;
+    public Gate fireGateTemplate;
+    [Min(0)] public int fireGatePrice = 3;
+    public Button buyFireGateButton;
+    readonly List<RailBumper> rails = new List<RailBumper>();
     public Goal[] targets;
     public BoardSetup setup;
     public Button buyButton;
@@ -56,6 +63,7 @@ public class PuzzleBoard : MonoBehaviour
         {
             if (!root.activeInHierarchy) continue;
             goals.AddRange(root.GetComponentsInChildren<Goal>());
+            rails.AddRange(root.GetComponentsInChildren<RailBumper>());
             blocks.AddRange(root.GetComponentsInChildren<Block>());
             if (!manager.launcher) manager.launcher = root.GetComponentInChildren<Launcher>();
         }
@@ -76,11 +84,15 @@ public class PuzzleBoard : MonoBehaviour
         game.launcher.LockSceneHeading();
     }
 
-    public void BuyGate()
+    public void BuyGate() => Buy(gateTemplate, gatePrice);
+    public void BuyFireGate() => Buy(fireGateTemplate, fireGatePrice);
+    public void BuySplitter() => Buy(splitterTemplate, splitterPrice);
+
+    void Buy(Gate item, int price)
     {
-        if (!CanEdit || Money < gatePrice) return;
-        if (!setup.PlaceNewGate(gateTemplate)) return;
-        Money -= gatePrice;
+        if (!item || !CanEdit || Money < price) return;
+        if (!setup.PlaceNewGate(item)) return;
+        Money -= price;
         RefreshHUD();
     }
 
@@ -96,6 +108,11 @@ public class PuzzleBoard : MonoBehaviour
         game.Fire(game.launcher.AimDirection);
     }
 
+    public void StepRails(float dt)
+    {
+        foreach (var rail in rails) rail.Step(dt);
+    }
+
     public void FinishTest(bool cleared, int survivors)
     {
         int remainingHealth = 0;
@@ -104,6 +121,7 @@ public class PuzzleBoard : MonoBehaviour
             remainingHealth += target.health;
             target.RestoreHealth();
         }
+        foreach (var rail in rails) rail.ResetTravel();
         foreach (var block in blocks) block.RestoreHealth();
         IsTestRun = false;
         if (levelHint)
@@ -125,6 +143,8 @@ public class PuzzleBoard : MonoBehaviour
         buyButton.interactable = editing && Money >= gatePrice;
         launchButton.interactable = editing && entry.balls > 0;
         if (testButton) testButton.interactable = launchButton.interactable;
+        if (buyFireGateButton) buyFireGateButton.interactable = editing && fireGateTemplate && Money >= fireGatePrice;
+        if (buySplitterButton) buySplitterButton.interactable = editing && splitterTemplate && Money >= splitterPrice;
         int count = editing ? entry.balls : game.State == GameState.Won ? carried : game.RemainingBalls;
         game.ballsText.SetText("{0}", count);
         game.shotsText.SetText("${0}", Money);

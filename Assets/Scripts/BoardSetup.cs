@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 // Pieces are authored per board. Unlisted solid obstacles remain fixed.
 public class BoardSetup : MonoBehaviour
@@ -12,8 +11,6 @@ public class BoardSetup : MonoBehaviour
     public Transform[] reflectors;
     [Tooltip("Obstacles that move by their center and turn by their rim.")]
     public Transform[] movableObstacles = System.Array.Empty<Transform>();
-    public Button rotateLeft;
-    public Button rotateRight;
     public Rect placementArea = Rect.MinMaxRect(-7.9f, -4f, 7.9f, 3.9f);
 
     Transform selected;
@@ -60,10 +57,6 @@ public class BoardSetup : MonoBehaviour
                 TryPose(selected.position, PointerAngle(point) + grabAngle);
         }
         if (mouse.leftButton.wasReleasedThisFrame) dragging = false;
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
-        if (keyboard.qKey.wasPressedThisFrame) RotateLeft();
-        if (keyboard.eKey.wasPressedThisFrame) RotateRight();
     }
 
     void Pick(Vector2 point)
@@ -72,15 +65,16 @@ public class BoardSetup : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             var t = hits[i].transform;
-            bool gate = t.TryGetComponent<Gate>(out _);
+            bool gate = t.TryGetComponent<Gate>(out var router);
             var piece = t.GetComponent<BuilderReflector>();
             bool pinned = piece ? piece.pinned : System.Array.IndexOf(reflectors, t) >= 0;
             if (!gate && !pinned && !piece && System.Array.IndexOf(movableObstacles, t) < 0) continue;
+            if (pinned && piece && piece.lockRotation) continue;
             Select(t);
             grabOffset = (Vector2)t.position - point;
             // Treat the middle of a thin gate as a grip and both ends as handles.
             // For polygons, the inner region follows the same outline as the actual piece.
-            if (gate)
+            if (gate && !router.alternateExits)
             {
                 var box = (BoxCollider2D)selectedCollider;
                 float localY = t.InverseTransformPoint(point).y - box.offset.y;
@@ -89,10 +83,10 @@ public class BoardSetup : MonoBehaviour
             else
             {
                 Vector2 outerPoint = (Vector2)t.position + (point - (Vector2)t.position) / .66f;
-                turning = pinned || !selectedCollider.OverlapPoint(outerPoint);
+                turning = (!piece || !piece.lockRotation) && !selectedCollider.OverlapPoint(outerPoint);
             }
             grabAngle = t.eulerAngles.z - PointerAngle(point);
-            dragging = !pinned || grabOffset.sqrMagnitude > .20f * .20f;
+            dragging = !pinned || turning;
             return;
         }
         Deselect();
@@ -107,7 +101,7 @@ public class BoardSetup : MonoBehaviour
     public bool PlaceNewGate(Gate template)
     {
         if (!board.CanEdit) return false;
-        var gate = Instantiate(template, template.transform.parent);
+        var gate = Instantiate(template, board.gateTemplate.transform.parent);
         gate.gameObject.SetActive(true);
         Select(gate.transform);
         // Put purchases on a free spot below the launcher so they can be dragged into play.
@@ -127,7 +121,6 @@ public class BoardSetup : MonoBehaviour
         var sprite = selected.GetComponent<SpriteRenderer>();
         originalColor = sprite.color;
         sprite.color = Color.Lerp(originalColor, Color.white, .42f);
-        rotateLeft.interactable = rotateRight.interactable = true;
     }
 
     public void Deselect()
@@ -136,15 +129,6 @@ public class BoardSetup : MonoBehaviour
         selected = null;
         selectedCollider = null;
         dragging = false;
-        rotateLeft.interactable = rotateRight.interactable = false;
-    }
-
-    public void RotateLeft() => Turn(10);
-    public void RotateRight() => Turn(-10);
-
-    void Turn(float degrees)
-    {
-        if (board.CanEdit && selected) TryPose(selected.position, selected.eulerAngles.z + degrees);
     }
 
     bool TryPose(Vector2 position, float angle)
