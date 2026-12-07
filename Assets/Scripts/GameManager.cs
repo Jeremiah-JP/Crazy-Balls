@@ -56,6 +56,7 @@ public class GameManager : MonoBehaviour
         int steps = FastForward ? fastForwardSteps : 1;
         for (int i = 0; i < steps && State == GameState.Running; i++)
         {
+            if (puzzle) puzzle.StepRails(dt);
             launcher.Tick(dt);
             stepBuffer.Clear();
             stepBuffer.AddRange(balls);
@@ -98,7 +99,7 @@ public class GameManager : MonoBehaviour
             crossingGates.Clear();
             foreach (var root in gameObject.scene.GetRootGameObjects())
                 foreach (var gate in root.GetComponentsInChildren<Gate>())
-                    if (gate.isActiveAndEnabled && gate.multiplier > 1)
+                    if (gate.isActiveAndEnabled && gate.HasEffect)
                     {
                         gate.PrepareCrossings();
                         crossingGates.Add(gate);
@@ -112,11 +113,12 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
-    public void SpawnBall(Vector3 position, Vector2 velocity, IEnumerable<Gate> inheritedGates)
+    public void SpawnBall(Vector3 position, Vector2 velocity, IEnumerable<Gate> inheritedGates, float fireRemaining = 0f)
     {
         if (State != GameState.Running || balls.Count >= maxBalls) return;
         Ball b = Instantiate(ballPrefab, position, Quaternion.identity);
         b.Init(velocity, inheritedGates);
+        b.Ignite(fireRemaining);
         balls.Add(b);
     }
 
