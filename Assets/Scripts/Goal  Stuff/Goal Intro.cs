@@ -15,17 +15,34 @@ public class GoalIntro : MonoBehaviour
     public Color flashColor = new Color(.95f, .76f, .29f);
     public float flashTime = .45f;
     public bool playOnStart = true;
+    public bool skipOnRetry = true;
+
+    [Header("Sound")]
+    public AudioClip popSound;
+    [Range(0f, 1f)] public float volume = .7f;
+    public float basePitch = 1f;
+    public float pitchStep = .12f;
+    public float pitchJitter = .02f;
 
     Color[] borderColors;
+    AudioSource[] sources;
 
     void Awake()
     {
         borderColors = new Color[borders.Length];
         for (int i = 0; i < borders.Length; i++) borderColors[i] = borders[i].color;
+        sources = new AudioSource[pills.Length];
+        for (int i = 0; i < pills.Length; i++)
+        {
+            sources[i] = gameObject.AddComponent<AudioSource>();
+            sources[i].playOnAwake = false;
+            sources[i].spatialBlend = 0f;
+        }
     }
 
     void Start()
     {
+        if (skipOnRetry && PuzzleBoard.Retrying) return;
         if (playOnStart) Play();
     }
 
@@ -48,6 +65,7 @@ public class GoalIntro : MonoBehaviour
     IEnumerator Pop(RectTransform t, float delay, int index)
     {
         if (delay > 0) yield return new WaitForSecondsRealtime(delay);
+        if (index >= 0) PlaySound(index);
         float e = 0f;
         while (e < popTime)
         {
@@ -58,6 +76,14 @@ public class GoalIntro : MonoBehaviour
         t.localScale = Vector3.one;
         if (flashBorders && index >= 0 && index < borders.Length)
             yield return Flash(index);
+    }
+
+    void PlaySound(int index)
+    {
+        if (!popSound) return;
+        var s = sources[index];
+        s.pitch = basePitch + pitchStep * index + Random.Range(-pitchJitter, pitchJitter);
+        s.PlayOneShot(popSound, volume);
     }
 
     IEnumerator Flash(int i)

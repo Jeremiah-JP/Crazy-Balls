@@ -27,6 +27,7 @@ public class PuzzleBoard : MonoBehaviour
     public Button launchButton;
     public Button testButton;
     public TMP_Text levelHint;
+    public LevelGoals goals;
     public bool IsTestRun { get; private set; }
     readonly List<Block> blocks = new List<Block>();
     string setupHint;
@@ -41,33 +42,39 @@ public class PuzzleBoard : MonoBehaviour
     }
 
     static Entry? pending;
+    public static bool Retrying { get; private set; }
     Entry entry;
     GameManager game;
     int carried;
     bool loading;
+    bool failReported;
     public Vector3 LaunchPosition => game.launcher.MuzzlePosition;
     public int Money { get; private set; }
     public bool CanEdit => game && game.launcher && targets.Length > 0 && !loading && game.State == GameState.Aiming;
     public bool AllCleared => System.Array.TrueForAll(targets, t => t.health == 0);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetSession() => pending = null;
+    static void ResetSession()
+    {
+        pending = null;
+        Retrying = false;
+    }
 
     public void Begin(GameManager manager)
     {
         game = manager;
         var scene = gameObject.scene;
         setupHint = levelHint ? levelHint.text : "";
-        var goals = new List<Goal>();
+        var goalTargets = new List<Goal>();
         foreach (var root in scene.GetRootGameObjects())
         {
             if (!root.activeInHierarchy) continue;
-            goals.AddRange(root.GetComponentsInChildren<Goal>());
+            goalTargets.AddRange(root.GetComponentsInChildren<Goal>());
             rails.AddRange(root.GetComponentsInChildren<RailBumper>());
             blocks.AddRange(root.GetComponentsInChildren<Block>());
             if (!manager.launcher) manager.launcher = root.GetComponentInChildren<Launcher>();
         }
-        targets = goals.ToArray();
+        targets = goalTargets.ToArray();
         if (!manager.launcher || targets.Length == 0)
         {
             Debug.LogError("Place a Shooter and at least one Numbered Target in the scene.", this);
@@ -93,6 +100,7 @@ public class PuzzleBoard : MonoBehaviour
         if (!item || !CanEdit || Money < price) return;
         if (!setup.PlaceNewGate(item)) return;
         Money -= price;
+        if (goals) goals.OnPurchase();
         RefreshHUD();
     }
 
@@ -132,6 +140,7 @@ public class PuzzleBoard : MonoBehaviour
     {
         carried = survivors;
         Money += clearReward;
+        if (goals) goals.OnClear(survivors);
         return $"Level clear!\n{carried} balls saved    +${clearReward} reward";
     }
 
@@ -148,6 +157,11 @@ public class PuzzleBoard : MonoBehaviour
         int count = editing ? entry.balls : game.State == GameState.Won ? carried : game.RemainingBalls;
         game.ballsText.SetText("{0}", count);
         game.shotsText.SetText("${0}", Money);
+        if (game.State == GameState.Lost && !failReported)
+        {
+            failReported = true;
+            if (goals) goals.OnFail();
+        }
         bool last = standalone || endsCampaign || entry.scene + 1 >= SceneManager.sceneCountInBuildSettings;
         if (game.State == GameState.Won) game.nextButton.gameObject.SetActive(last || carried > 0);
         replayRunButton.gameObject.SetActive(!standalone && entry.scene > 0 && (game.State == GameState.Lost || game.State == GameState.Won && !last));
@@ -157,7 +171,9 @@ public class PuzzleBoard : MonoBehaviour
 
     public void Retry()
     {
-        if (game.State == GameState.Won || game.State == GameState.Lost) Load(entry);
+        if (game.State != GameState.Won && game.State != GameState.Lost) return;
+        Retrying = true;
+        Load(entry);
     }
 
     public void Advance()
@@ -166,7 +182,11 @@ public class PuzzleBoard : MonoBehaviour
         if (standalone) { Retry(); return; }
         int next = entry.scene + 1;
         if (endsCampaign || next >= SceneManager.sceneCountInBuildSettings) { RestartRun(); return; }
-        if (carried > 0) Load(new Entry { scene = next, balls = carried, money = Money });
+        if (carried > 0)
+        {
+            Retrying = false;
+            Load(new Entry { scene = next, balls = carried, money = Money });
+        }
     }
 
     public void RestartRun()
@@ -175,6 +195,7 @@ public class PuzzleBoard : MonoBehaviour
         if (loading) return;
         loading = true;
         pending = null;
+        Retrying = false;
         SceneManager.LoadScene(0);
     }
 

@@ -3183,6 +3183,10 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 3577503127175954605
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
     - rid: 7989964754508316754
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
@@ -3190,7 +3194,7 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 3577503127175954605
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -5546,8 +5550,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292267192
-  m_fontColor: {r: 0.72, g: 0.8, b: 0.84, a: 1}
+    rgba: 4289108649
+  m_fontColor: {r: 0.6627451, g: 0.6039216, b: 0.6509804, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5564,8 +5568,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5705,6 +5709,7 @@ MonoBehaviour:
   launchButton: {fileID: 860777636}
   testButton: {fileID: 1175309452}
   levelHint: {fileID: 1087817870}
+  goals: {fileID: 1556074655}
   replayRunButton: {fileID: 1338931175}
   toolbar: {fileID: 194672084}
 --- !u!114 &1089221843
@@ -6151,6 +6156,7 @@ GameObject:
   - component: {fileID: 1160479379}
   - component: {fileID: 1160479381}
   - component: {fileID: 1160479380}
+  - component: {fileID: 1160479382}
   m_Layer: 0
   m_Name: Goal1
   m_TagString: Untagged
@@ -6219,6 +6225,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1160479378}
   m_CullTransparentMesh: 1
+--- !u!114 &1160479382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160479378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f58c520c846be7643bcfb7a32641b01d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoalChip
+  starFill: {fileID: 73332235}
+  starOutline: {fileID: 1427138008}
+  text: {fileID: 1455113813}
+  highlight: {fileID: 13164703}
+  failColor: {r: 0.43, g: 0.38, b: 0.44, a: 1}
+  popTime: 0.4
+  overshoot: 1.35
+  wiggleAngle: 6
+  wiggleTime: 0.3
+  earnSound: {fileID: 8300000, guid: 4ddd1d8b1346c874e9933a497fb77951, type: 3}
+  failSound: {fileID: 8300000, guid: 15d7bb90197ae99469d3f07e6f96d234, type: 3}
+  volume: 0.8
 --- !u!1 &1161705182
 GameObject:
   m_ObjectHideFlags: 0
@@ -7246,6 +7276,7 @@ GameObject:
   - component: {fileID: 1333559237}
   - component: {fileID: 1333559239}
   - component: {fileID: 1333559238}
+  - component: {fileID: 1333559240}
   m_Layer: 0
   m_Name: Goal2
   m_TagString: Untagged
@@ -7314,6 +7345,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1333559236}
   m_CullTransparentMesh: 1
+--- !u!114 &1333559240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333559236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f58c520c846be7643bcfb7a32641b01d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoalChip
+  starFill: {fileID: 1161705183}
+  starOutline: {fileID: 1066462723}
+  text: {fileID: 1448846325}
+  highlight: {fileID: 453866031}
+  failColor: {r: 0.43, g: 0.38, b: 0.44, a: 1}
+  popTime: 0.4
+  overshoot: 1.35
+  wiggleAngle: 6
+  wiggleTime: 0.3
+  earnSound: {fileID: 8300000, guid: 4ddd1d8b1346c874e9933a497fb77951, type: 3}
+  failSound: {fileID: 8300000, guid: 15d7bb90197ae99469d3f07e6f96d234, type: 3}
+  volume: 0.8
 --- !u!1 &1338931173
 GameObject:
   m_ObjectHideFlags: 0
@@ -9317,6 +9372,7 @@ GameObject:
   - component: {fileID: 1556074652}
   - component: {fileID: 1556074653}
   - component: {fileID: 1556074654}
+  - component: {fileID: 1556074655}
   m_Layer: 0
   m_Name: GoalsRow
   m_TagString: Untagged
@@ -9401,6 +9457,30 @@ MonoBehaviour:
   flashColor: {r: 0.95, g: 0.76, b: 0.29, a: 1}
   flashTime: 0.45
   playOnStart: 1
+  skipOnRetry: 1
+  popSound: {fileID: 8300000, guid: 4ddd1d8b1346c874e9933a497fb77951, type: 3}
+  volume: 0.7
+  basePitch: 1
+  pitchStep: 0.12
+  pitchJitter: 0.02
+--- !u!114 &1556074655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556074651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60346926d70387e43957fef8aca24b03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelGoals
+  clearTarget: {fileID: 1160479382}
+  saveBalls: {fileID: 1333559240}
+  noPurchases: {fileID: 1874017383}
+  ballsToSave: 20
+  earnStagger: 0.3
+  pitchStep: 0.12
 --- !u!1 &1557162518
 GameObject:
   m_ObjectHideFlags: 0
@@ -11183,6 +11263,7 @@ GameObject:
   - component: {fileID: 1874017380}
   - component: {fileID: 1874017382}
   - component: {fileID: 1874017381}
+  - component: {fileID: 1874017383}
   m_Layer: 0
   m_Name: Goal3
   m_TagString: Untagged
@@ -11251,6 +11332,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874017379}
   m_CullTransparentMesh: 1
+--- !u!114 &1874017383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874017379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f58c520c846be7643bcfb7a32641b01d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoalChip
+  starFill: {fileID: 371826234}
+  starOutline: {fileID: 1234404277}
+  text: {fileID: 1746777747}
+  highlight: {fileID: 59027524}
+  failColor: {r: 0.43, g: 0.38, b: 0.44, a: 1}
+  popTime: 0.4
+  overshoot: 1.35
+  wiggleAngle: 6
+  wiggleTime: 0.3
+  earnSound: {fileID: 8300000, guid: 4ddd1d8b1346c874e9933a497fb77951, type: 3}
+  failSound: {fileID: 8300000, guid: 15d7bb90197ae99469d3f07e6f96d234, type: 3}
+  volume: 0.8
 --- !u!1 &1920902132
 GameObject:
   m_ObjectHideFlags: 0
