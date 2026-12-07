@@ -5,96 +5,89 @@ public class ChainDoor : MonoBehaviour
 {
     public enum OpenStyle { Slide, Fade, Instant }
 
-    public OpenStyle openStyle = OpenStyle.Fade;
+    public OpenStyle style = OpenStyle.Fade;
     public Vector2 slideOffset = new Vector2(0f, -2f);
-    public float openTime = 0.35f;
+    public float openTime = .35f;
+    [Range(0f, 1f)] public float openAlpha = .15f;
     public bool consumeWhileClosed = true;
-    public AudioSource openSound;
 
     public bool IsOpen { get; private set; }
 
     Collider2D[] colliders;
     SpriteRenderer[] sprites;
-    Color[] baseColors;
+    Color[] spriteColors;
     Vector3 closedPosition;
-    Coroutine running;
+    Coroutine anim;
 
     void Awake()
     {
-        colliders = GetComponentsInChildren<Collider2D>();
-        sprites = GetComponentsInChildren<SpriteRenderer>();
-        baseColors = new Color[sprites.Length];
-        for (int i = 0; i < sprites.Length; i++) baseColors[i] = sprites[i].color;
-        closedPosition = transform.position;
-    }
-
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (IsOpen || !consumeWhileClosed) return;
-        Ball ball = collision.collider.GetComponentInParent<Ball>();
-        if (ball) ball.TryConsume();
+        colliders = GetComponentsInChildren<Collider2D>(true);
+        sprites = GetComponentsInChildren<SpriteRenderer>(true);
+        spriteColors = new Color[sprites.Length];
+        for (int i = 0; i < sprites.Length; i++) spriteColors[i] = sprites[i].color;
+        closedPosition = transform.localPosition;
     }
 
     public void Open()
     {
         if (IsOpen) return;
         IsOpen = true;
-        foreach (var c in colliders) c.enabled = false;
-        if (openSound) openSound.Play();
-        if (running != null) StopCoroutine(running);
-        running = StartCoroutine(Animate());
+        SetColliders(false);
+        if (anim != null) StopCoroutine(anim);
+        if (style == OpenStyle.Instant) ApplyOpen(1f);
+        else anim = StartCoroutine(Animate());
     }
 
     public void Close()
     {
-        if (!IsOpen) return;
         IsOpen = false;
-        if (running != null) StopCoroutine(running);
-        running = null;
-        transform.position = closedPosition;
-        SetAlpha(1f);
-        foreach (var c in colliders) c.enabled = true;
+        if (anim != null) StopCoroutine(anim);
+        anim = null;
+        transform.localPosition = closedPosition;
+        for (int i = 0; i < sprites.Length; i++) sprites[i].color = spriteColors[i];
+        SetColliders(true);
     }
 
     IEnumerator Animate()
     {
-        if (openStyle == OpenStyle.Instant)
+        float e = 0f;
+        while (e < openTime)
         {
-            SetAlpha(0f);
-            yield break;
-        }
-
-        Vector3 start = closedPosition;
-        Vector3 end = start + transform.rotation * (Vector3)slideOffset;
-        float t = 0f;
-
-        while (t < openTime)
-        {
-            t += Time.deltaTime;
-            float k = Mathf.Clamp01(t / openTime);
-            float eased = 1f - (1f - k) * (1f - k);
-
-            if (openStyle == OpenStyle.Slide)
-            {
-                transform.position = Vector3.Lerp(start, end, eased);
-                SetAlpha(Mathf.Lerp(1f, 0.35f, eased));
-            }
-            else
-            {
-                SetAlpha(Mathf.Lerp(1f, 0.15f, eased));
-            }
+            e += Time.deltaTime;
+            float p = Mathf.Clamp01(e / openTime);
+            ApplyOpen(1f - (1f - p) * (1f - p));
             yield return null;
         }
-        running = null;
+        ApplyOpen(1f);
+        anim = null;
     }
 
-    void SetAlpha(float a)
+    void ApplyOpen(float t)
     {
-        for (int i = 0; i < sprites.Length; i++)
-        {
-            Color c = baseColors[i];
-            c.a *= a;
-            sprites[i].color = c;
-        }
+        if (style == OpenStyle.Slide || style == OpenStyle.Instant && slideOffset != Vector2.zero && openAlpha >= 1f)
+            transform.localPosition = closedPosition + (Vector3)(slideOffset * t);
+        if (style == OpenStyle.Fade || style == OpenStyle.Instant)
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                Color c = spriteColors[i];
+                c.a = Mathf.Lerp(spriteColors[i].a, spriteColors[i].a * openAlpha, t);
+                sprites[i].color = c;
+            }
+    }
+
+    void SetColliders(bool on)
+    {
+        foreach (var c in colliders) c.enabled = on;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision) => Eat(collision.collider);
+
+    void OnTriggerEnter2D(Collider2D other) => Eat(other);
+
+    void Eat(Collider2D other)
+    {
+        if (IsOpen || !consumeWhileClosed) return;
+        var ball = other.GetComponentInParent<Ball>();
+        if (ball) ball.TryConsume();
     }
 }
