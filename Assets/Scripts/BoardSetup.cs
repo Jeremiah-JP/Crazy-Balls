@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-// Pieces are authored per board. Unlisted solid obstacles remain fixed.
 public class BoardSetup : MonoBehaviour
 {
     public PuzzleBoard board;
@@ -22,28 +21,11 @@ public class BoardSetup : MonoBehaviour
     Color originalColor;
     readonly Collider2D[] hits = new Collider2D[32];
     readonly ContactFilter2D filter = ContactFilter2D.noFilter;
-    float lastAspect;
-
-    void FitBoard()
-    {
-        float aspect = boardCamera.aspect;
-        if (Mathf.Approximately(aspect, lastAspect)) return;
-        lastAspect = aspect;
-        // HUD heights are measured on the 1600-unit wide reference canvas.
-        float header = 44f * aspect / 1600f;
-        float toolbar = 98f * aspect / 1600f;
-        float size = Mathf.Max(8.75f / aspect, 4.65f / Mathf.Max(.35f, 1f - header - toolbar));
-        boardCamera.orthographicSize = size;
-        Vector3 center = boardCamera.transform.position;
-        center.y = -.12f + (header - toolbar) * size;
-        boardCamera.transform.position = center;
-    }
 
     void Start() => Deselect();
 
     void Update()
     {
-        FitBoard();
         if (!board.CanEdit) return;
         var mouse = Mouse.current;
         if (mouse == null) return;
@@ -72,8 +54,6 @@ public class BoardSetup : MonoBehaviour
             if (pinned && piece && piece.lockRotation) continue;
             Select(t);
             grabOffset = (Vector2)t.position - point;
-            // Treat the middle of a thin gate as a grip and both ends as handles.
-            // For polygons, the inner region follows the same outline as the actual piece.
             if (gate && !router.alternateExits)
             {
                 var box = (BoxCollider2D)selectedCollider;
@@ -104,7 +84,6 @@ public class BoardSetup : MonoBehaviour
         var gate = Instantiate(template, board.gateTemplate.transform.parent);
         gate.gameObject.SetActive(true);
         Select(gate.transform);
-        // Put purchases on a free spot below the launcher so they can be dragged into play.
         for (int row = 0; row < 2; row++)
             for (int col = 0; col < 12; col++)
                 if (TryPose(new Vector2(-6.8f + col * 1.15f, -2.6f + row * 2.5f), 0)) return true;
@@ -135,7 +114,7 @@ public class BoardSetup : MonoBehaviour
     {
         Vector3 oldPosition = selected.position;
         Quaternion oldRotation = selected.rotation;
-        selected.SetPositionAndRotation(position, Quaternion.Euler(0,0,angle));
+        selected.SetPositionAndRotation(position, Quaternion.Euler(0, 0, angle));
         Physics2D.SyncTransforms();
         Bounds bounds = selectedCollider.bounds;
         bool fits = placementArea.Contains(bounds.min) && placementArea.Contains(bounds.max)
