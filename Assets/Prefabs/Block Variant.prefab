@@ -63,5 +63,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7244168224513666755, guid: f6ba00e60cde3294d9c42bbb90873721, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6744812942452324701}
   m_SourcePrefab: {fileID: 100100000, guid: f6ba00e60cde3294d9c42bbb90873721, type: 3}
+--- !u!1 &5109855684662662763 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7244168224513666755, guid: f6ba00e60cde3294d9c42bbb90873721, type: 3}
+  m_PrefabInstance: {fileID: 2477452801859074216}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6744812942452324701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5109855684662662763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.025
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}

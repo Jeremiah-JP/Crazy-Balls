@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,6 +25,13 @@ public class Ball : MonoBehaviour
     //Particle system varibles
     [SerializeField] private ParticleSystem bounceParticles;
     private ParticleSystem bounceParticlesInstance;
+    private bool returnAnimation;
+    
+    //Return effect
+    private float lerpDuration = 0.6f;
+    private float preLerpDuration = 1f;
+    private SpriteRenderer spriteRenderer;
+    private Color returnColor = Color.lightGreen;
 
     void Awake()
     {
@@ -30,6 +39,7 @@ public class Ball : MonoBehaviour
         Radius = GetComponent<CircleCollider2D>().bounds.extents.x;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     public void Init(Vector2 velocity, IEnumerable<Gate> inheritedGates)
@@ -53,7 +63,7 @@ public class Ball : MonoBehaviour
 
     public void Step(float dt)
     {
-        if (broken) return;
+        if (broken || returnAnimation) return;
         life += dt;
         if (life >= maxLifetime)
         {
@@ -73,7 +83,7 @@ public class Ball : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (broken) return;
+        if (broken || returnAnimation) return;
         
         SpawnBounceParticles(collision); //Spawns bounce particles
         
@@ -117,5 +127,38 @@ public class Ball : MonoBehaviour
         
         //Plays particle effect
         bounceParticlesInstance.Play();
+    }
+
+    //Return to launcher animation
+    public void ReturnToOrigin(Vector3 returnTo)
+    {
+        if (broken || returnAnimation) return; //defense
+        returnAnimation = true;
+        
+        //setting physics to zero so we can manipulate position independently
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.simulated = false; //turns physics off
+
+        spriteRenderer.color = returnColor;
+        StartCoroutine(LerpToCoroutine(transform.position, returnTo, lerpDuration, preLerpDuration));
+    }
+    //Coroutine to actually move the ball and do stuff after that
+    private IEnumerator LerpToCoroutine (Vector3 start,Vector3 end, float duration, float delay)
+    {
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime; //increments time elapsed
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            transform.position = Vector3.Lerp(start, end, t);
+            yield return null;
+        }
+
+        transform.position = end;
+        TryConsume(); //destroys the ball only AFTER returning to origin
     }
 }

@@ -63,8 +63,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
-  particleColor: {r: 0.5372549, g: 0.59607846, b: 0.65882355, a: 1}
-  particleSize: 0.09
+  particleSize: 0.06
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1510200810980227426
 GameObject:
   m_ObjectHideFlags: 0
