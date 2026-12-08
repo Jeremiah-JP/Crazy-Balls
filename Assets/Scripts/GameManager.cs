@@ -71,22 +71,28 @@ public class GameManager : MonoBehaviour
             CheckEnd();
         }
         // Reset after the physics step has finished dispatching collision callbacks.
-        if (puzzle && puzzle.IsTestRun && State != GameState.Running)
+        if (puzzle && puzzle.IsTestRun && State != GameState.Running) EndTestRun();
+        else RefreshUI();
+    }
+
+    public void EndTestRun()
+    {
+        if (!puzzle || !puzzle.IsTestRun) return;
+        puzzle.FinishTest(State == GameState.Won, RemainingBalls, interrupted: State == GameState.Running);
+        foreach (var ball in balls)
         {
-            puzzle.FinishTest(State == GameState.Won, RemainingBalls);
-            foreach (var ball in balls)
-            {
-                ball.gameObject.SetActive(false);
-                Destroy(ball.gameObject);
-            }
-            balls.Clear();
-            stepBuffer.Clear();
-            launcher.ResetAfterTest();
-            ShotsLeft = 1;
-            FastForward = false;
-            goalReached = false;
-            State = GameState.Aiming;
+            ball.gameObject.SetActive(false);
+            Destroy(ball.gameObject);
         }
+        balls.Clear();
+        stepBuffer.Clear();
+        crossingGates.Clear();
+        launcher.ResetAfterTest();
+        ShotsLeft = 1;
+        FastForward = false;
+        goalReached = false;
+        State = GameState.Aiming;
+        if (resultPanel) resultPanel.SetActive(false);
         RefreshUI();
     }
 

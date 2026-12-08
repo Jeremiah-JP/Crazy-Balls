@@ -26,6 +26,7 @@ public class PuzzleBoard : MonoBehaviour
     public Button buyButton;
     public Button launchButton;
     public Button testButton;
+    public Button stopRunButton;
     public TMP_Text levelHint;
     public LevelGoals goals;
     public bool IsTestRun { get; private set; }
@@ -113,7 +114,16 @@ public class PuzzleBoard : MonoBehaviour
         setup.Deselect();
         IsTestRun = practice;
         if (levelHint) levelHint.text = practice ? "Test run in progress" : setupHint;
+        if (stopRunButton)
+            stopRunButton.GetComponentInChildren<TMP_Text>(true).text = practice ? "End Test" : "Restart Level";
         game.Fire(game.launcher.AimDirection);
+    }
+
+    public void StopRun()
+    {
+        if (!game || loading || game.State != GameState.Running) return;
+        if (IsTestRun) game.EndTestRun();
+        else Retry();
     }
 
     public void StepRails(float dt)
@@ -121,8 +131,9 @@ public class PuzzleBoard : MonoBehaviour
         foreach (var rail in rails) rail.Step(dt);
     }
 
-    public void FinishTest(bool cleared, int survivors)
+    public void FinishTest(bool cleared, int survivors, bool interrupted = false)
     {
+        int bonus = cleared ? BrokenBlockReward() : 0;
         int remainingHealth = 0;
         foreach (var target in targets)
         {
@@ -132,16 +143,28 @@ public class PuzzleBoard : MonoBehaviour
         foreach (var rail in rails) rail.ResetTravel();
         foreach (var block in blocks) block.RestoreHealth();
         IsTestRun = false;
-        if (levelHint)
-            levelHint.text = cleared ? $"Test cleared · {survivors} balls left" : $"Test finished · {remainingHealth} target HP left";
+        if (!levelHint) return;
+        if (interrupted) levelHint.text = setupHint;
+        else if (cleared && bonus > 0) levelHint.text = $"Test cleared · {survivors} balls left · +${bonus} in gold on launch";
+        else levelHint.text = cleared ? $"Test cleared · {survivors} balls left" : $"Test finished · {remainingHealth} target HP left";
+    }
+
+    int BrokenBlockReward()
+    {
+        int reward = 0;
+        foreach (var block in blocks)
+            if (block.Destroyed) reward += block.cashReward;
+        return reward;
     }
 
     public string Clear(int survivors)
     {
         carried = survivors;
-        Money += clearReward;
+        int bonus = BrokenBlockReward();
+        Money += clearReward + bonus;
         if (goals) goals.OnClear(survivors);
-        return $"Level clear!\n{carried} balls saved    +${clearReward} reward";
+        string reward = bonus > 0 ? $"+${clearReward} clear   +${bonus} gold" : $"+${clearReward} reward";
+        return $"Level clear!\n{carried} balls saved    {reward}";
     }
 
     public void RefreshHUD()
@@ -149,6 +172,7 @@ public class PuzzleBoard : MonoBehaviour
         if (!game || !game.launcher || targets.Length == 0) return;
         bool editing = CanEdit;
         toolbar.SetActive(editing);
+        if (stopRunButton) stopRunButton.gameObject.SetActive(!loading && game.State == GameState.Running);
         buyButton.interactable = editing && Money >= gatePrice;
         launchButton.interactable = editing && entry.balls > 0;
         if (testButton) testButton.interactable = launchButton.interactable;
@@ -171,7 +195,7 @@ public class PuzzleBoard : MonoBehaviour
 
     public void Retry()
     {
-        if (game.State != GameState.Won && game.State != GameState.Lost) return;
+        if (!game || game.State == GameState.Aiming || IsTestRun) return;
         Retrying = true;
         Load(entry);
     }
@@ -203,6 +227,7 @@ public class PuzzleBoard : MonoBehaviour
     {
         if (loading) return;
         loading = true;
+        game.enabled = false;
         pending = next;
 #if UNITY_EDITOR
         if (next.scene < 0)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -15,6 +16,8 @@ public class BoardSetup : MonoBehaviour
     Transform selected;
     bool turning;
     Collider2D selectedCollider;
+    readonly List<Collider2D> selectedColliders = new List<Collider2D>();
+    SpriteRenderer selectedSprite;
     bool dragging;
     Vector2 grabOffset;
     float grabAngle;
@@ -97,14 +100,17 @@ public class BoardSetup : MonoBehaviour
         Deselect();
         selected = item;
         selectedCollider = item.GetComponent<Collider2D>();
-        var sprite = selected.GetComponent<SpriteRenderer>();
-        originalColor = sprite.color;
-        sprite.color = Color.Lerp(originalColor, Color.white, .42f);
+        selected.GetComponentsInChildren(selectedColliders);
+        selectedSprite = selected.GetComponentInChildren<SpriteRenderer>();
+        originalColor = selectedSprite.color;
+        selectedSprite.color = Color.Lerp(originalColor, Color.white, .42f);
     }
 
     public void Deselect()
     {
-        if (selected) selected.GetComponent<SpriteRenderer>().color = originalColor;
+        if (selectedSprite) selectedSprite.color = originalColor;
+        selectedSprite = null;
+        selectedColliders.Clear();
         selected = null;
         selectedCollider = null;
         dragging = false;
@@ -116,13 +122,26 @@ public class BoardSetup : MonoBehaviour
         Quaternion oldRotation = selected.rotation;
         selected.SetPositionAndRotation(position, Quaternion.Euler(0, 0, angle));
         Physics2D.SyncTransforms();
-        Bounds bounds = selectedCollider.bounds;
-        bool fits = placementArea.Contains(bounds.min) && placementArea.Contains(bounds.max)
-            && Vector2.Distance(selectedCollider.ClosestPoint(board.LaunchPosition), board.LaunchPosition) > .25f;
-        if (fits) fits = selectedCollider.Overlap(filter, hits) == 0;
-        if (fits) return true;
+        if (FitsPlacement()) return true;
         selected.SetPositionAndRotation(oldPosition, oldRotation);
         Physics2D.SyncTransforms();
         return false;
+    }
+
+    bool FitsPlacement()
+    {
+        Vector2 muzzle = board.LaunchPosition;
+        foreach (var part in selectedColliders)
+        {
+            if (!part.enabled) continue;
+            Bounds bounds = part.bounds;
+            if (!placementArea.Contains(bounds.min) || !placementArea.Contains(bounds.max)
+                || Vector2.Distance(part.ClosestPoint(muzzle), muzzle) <= .25f) return false;
+
+            int count = part.Overlap(filter, hits);
+            for (int i = 0; i < count; i++)
+                if (!hits[i].transform.IsChildOf(selected)) return false;
+        }
+        return true;
     }
 }
