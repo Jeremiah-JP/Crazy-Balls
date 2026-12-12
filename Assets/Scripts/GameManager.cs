@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text shotsText;
     public TMP_Text resultText;
     public GameObject resultPanel;
+    public ResultsScreen resultsScreen;
     public Button nextButton;
 
     public GameState State { get; private set; } = GameState.Aiming;
@@ -70,7 +71,6 @@ public class GameManager : MonoBehaviour
             }
             CheckEnd();
         }
-        // Reset after the physics step has finished dispatching collision callbacks.
         if (puzzle && puzzle.IsTestRun && State != GameState.Running) EndTestRun();
         else RefreshUI();
     }
@@ -200,6 +200,7 @@ public class GameManager : MonoBehaviour
         if (resultPanel) resultPanel.SetActive(true);
         if (resultText) resultText.text = message;
         if (nextButton) nextButton.gameObject.SetActive(won);
+        if (resultsScreen) resultsScreen.Play();
         RefreshUI();
     }
 
