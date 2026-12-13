@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -29,6 +31,17 @@ public class Ball : MonoBehaviour
     }
     public Rigidbody2D Body => rb;
     public IEnumerable<Gate> PassedGates => passedGates;
+    
+    //Particle system varibles
+    [SerializeField] private ParticleSystem bounceParticles;
+    private ParticleSystem bounceParticlesInstance;
+    private bool returnAnimation;
+    
+    //Return effect
+    private float lerpDuration = 0.6f;
+    private float preLerpDuration = 1f;
+    private SpriteRenderer spriteRenderer;
+    private Color returnColor = Color.lightGreen;
 
     void Awake()
     {
@@ -36,6 +49,7 @@ public class Ball : MonoBehaviour
         Radius = GetComponent<CircleCollider2D>().bounds.extents.x;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     public void Init(Vector2 velocity, IEnumerable<Gate> inheritedGates)
@@ -61,7 +75,7 @@ public class Ball : MonoBehaviour
 
     public void Step(float dt)
     {
-        if (broken) return;
+        if (broken || returnAnimation) return;
         FireRemaining = Mathf.Max(0f, FireRemaining - dt);
         life += dt;
         if (life >= maxLifetime)
@@ -82,7 +96,10 @@ public class Ball : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (broken) return;
+        if (broken || returnAnimation) return;
+        
+        SpawnBounceParticles(collision); //Spawns bounce particles
+        
         Block block = collision.collider.GetComponentInParent<Block>();
         if (block) block.Hit(HitDamage);
         var rail = collision.collider.GetComponentInParent<RailBumper>();
@@ -98,5 +115,65 @@ public class Ball : MonoBehaviour
         GameManager.Instance.UnregisterBall(this);
         Destroy(gameObject);
         return true;
+    }
+    
+    //Particle spawn
+    private void SpawnBounceParticles(Collision2D collision)
+    {
+        //Defense
+        if (!bounceParticles || collision.contactCount == 0) return;
+        
+        //Angle math
+        ContactPoint2D contact = collision.GetContact(0);
+        float angle = Mathf.Atan2(contact.normal.y, contact.normal.x) * Mathf.Rad2Deg - 90f;
+        
+        //Particle spawn
+        bounceParticlesInstance = Instantiate(bounceParticles, contact.point, Quaternion.Euler(0f,0f,angle));
+        
+        //Getting color and particle size from Surface being bounced on
+        SurfaceEffect surface = collision.collider.GetComponentInParent<SurfaceEffect>();
+            if (surface) //if the surface (e.g. wall, block) has a surface effect
+            {
+                //applies custom effect properties
+                var main = bounceParticlesInstance.main;
+                main.startColor = surface.particleColor;
+                main.startSize = surface.particleSize;
+            }
+        
+        //Plays particle effect
+        bounceParticlesInstance.Play();
+    }
+
+    //Return to launcher animation
+    public void ReturnToOrigin(Vector3 returnTo)
+    {
+        if (broken || returnAnimation) return; //defense
+        returnAnimation = true;
+        
+        //setting physics to zero so we can manipulate position independently
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.simulated = false; //turns physics off
+
+        spriteRenderer.color = returnColor;
+        StartCoroutine(LerpToCoroutine(transform.position, returnTo, lerpDuration, preLerpDuration));
+    }
+    //Coroutine to actually move the ball and do stuff after that
+    private IEnumerator LerpToCoroutine (Vector3 start,Vector3 end, float duration, float delay)
+    {
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime; //increments time elapsed
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            transform.position = Vector3.Lerp(start, end, t);
+            yield return null;
+        }
+
+        transform.position = end;
+        TryConsume(); //destroys the ball only AFTER returning to origin
     }
 }

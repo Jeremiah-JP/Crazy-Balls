@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -69,6 +70,7 @@ public class GameManager : MonoBehaviour
                 foreach (var gate in crossingGates) gate.CheckCrossing(ball);
                 ball.Step(dt);
             }
+
             CheckEnd();
         }
         if (puzzle && puzzle.IsTestRun && State != GameState.Running) EndTestRun();
@@ -111,6 +113,7 @@ public class GameManager : MonoBehaviour
                         crossingGates.Add(gate);
                     }
         }
+
         ShotsLeft--;
         landedThisShot = false;
         State = GameState.Running;
@@ -138,11 +141,30 @@ public class GameManager : MonoBehaviour
         if (State == GameState.Running && puzzle && puzzle.AllCleared)
         {
             State = GameState.Won;
-            if (!puzzle.IsTestRun) ShowResult(puzzle.Clear(RemainingBalls), true);
+            if (!puzzle.IsTestRun)
+            {
+                string clearMessage = puzzle.Clear(RemainingBalls); //Records the puzzle clear message //for UI consistency
+                RecallAllBalls(); //Plays animation of balls returning to launcher
+                StartCoroutine(ShowResultsDelayed(1.6f,clearMessage)); //Shows stats summary
+            }
         }
     }
 
-    public void ReachGoal()
+    private IEnumerator ShowResultsDelayed(float delay, string message)
+    {
+        yield return new WaitForSeconds(delay);
+        ShowResult(message, true);
+    }
+
+    public void RecallAllBalls()
+    {
+        foreach (var ball in balls)
+        {
+            if (ball) ball.ReturnToOrigin(launcher.transform.position);
+        }
+    }
+
+public void ReachGoal()
     {
         goalReached = true;
     }
@@ -237,4 +259,6 @@ public class GameManager : MonoBehaviour
         if (ballsText) ballsText.text = State == GameState.Running ? (balls.Count + launcher.RemainingToFire).ToString() : launcher.ballCount.ToString();
         if (shotsText) shotsText.text = ShotsLeft.ToString();
     }
+    
+    
 }

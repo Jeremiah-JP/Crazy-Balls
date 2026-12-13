@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 9033428126161799048}
   - component: {fileID: 5454109274227949868}
   - component: {fileID: 8373457512992763895}
+  - component: {fileID: 6854034346151817173}
   m_Layer: 0
   m_Name: Movable Triangle
   m_TagString: Untagged

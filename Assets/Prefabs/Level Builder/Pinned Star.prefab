@@ -543,6 +543,7 @@ GameObject:
   - component: {fileID: 3407341691108325524}
   - component: {fileID: 7618365571577029232}
   - component: {fileID: 8917116739298367190}
+  - component: {fileID: 4345579862556288798}
   m_Layer: 0
   m_Name: Pinned Star
   m_TagString: Untagged
