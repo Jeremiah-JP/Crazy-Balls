@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text shotsText;
     public TMP_Text resultText;
     public GameObject resultPanel;
+    public ResultsScreen resultsScreen;
     public Button nextButton;
 
     public GameState State { get; private set; } = GameState.Aiming;
@@ -57,6 +58,7 @@ public class GameManager : MonoBehaviour
         int steps = FastForward ? fastForwardSteps : 1;
         for (int i = 0; i < steps && State == GameState.Running; i++)
         {
+            if (puzzle) puzzle.StepRails(dt);
             launcher.Tick(dt);
             stepBuffer.Clear();
             stepBuffer.AddRange(balls);
@@ -71,26 +73,28 @@ public class GameManager : MonoBehaviour
 
             CheckEnd();
         }
+        if (puzzle && puzzle.IsTestRun && State != GameState.Running) EndTestRun();
+        else RefreshUI();
+    }
 
-        // Reset after the physics step has finished dispatching collision callbacks.
-        if (puzzle && puzzle.IsTestRun && State != GameState.Running)
+    public void EndTestRun()
+    {
+        if (!puzzle || !puzzle.IsTestRun) return;
+        puzzle.FinishTest(State == GameState.Won, RemainingBalls, interrupted: State == GameState.Running);
+        foreach (var ball in balls)
         {
-            puzzle.FinishTest(State == GameState.Won, RemainingBalls);
-            foreach (var ball in balls)
-            {
-                ball.gameObject.SetActive(false);
-                Destroy(ball.gameObject);
-            }
-
-            balls.Clear();
-            stepBuffer.Clear();
-            launcher.ResetAfterTest();
-            ShotsLeft = 1;
-            FastForward = false;
-            goalReached = false;
-            State = GameState.Aiming;
+            ball.gameObject.SetActive(false);
+            Destroy(ball.gameObject);
         }
-
+        balls.Clear();
+        stepBuffer.Clear();
+        crossingGates.Clear();
+        launcher.ResetAfterTest();
+        ShotsLeft = 1;
+        FastForward = false;
+        goalReached = false;
+        State = GameState.Aiming;
+        if (resultPanel) resultPanel.SetActive(false);
         RefreshUI();
     }
 
@@ -102,12 +106,12 @@ public class GameManager : MonoBehaviour
         {
             crossingGates.Clear();
             foreach (var root in gameObject.scene.GetRootGameObjects())
-            foreach (var gate in root.GetComponentsInChildren<Gate>())
-                if (gate.isActiveAndEnabled && gate.multiplier > 1)
-                {
-                    gate.PrepareCrossings();
-                    crossingGates.Add(gate);
-                }
+                foreach (var gate in root.GetComponentsInChildren<Gate>())
+                    if (gate.isActiveAndEnabled && gate.HasEffect)
+                    {
+                        gate.PrepareCrossings();
+                        crossingGates.Add(gate);
+                    }
         }
 
         ShotsLeft--;
@@ -118,11 +122,12 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
-    public void SpawnBall(Vector3 position, Vector2 velocity, IEnumerable<Gate> inheritedGates)
+    public void SpawnBall(Vector3 position, Vector2 velocity, IEnumerable<Gate> inheritedGates, float fireRemaining = 0f)
     {
         if (State != GameState.Running || balls.Count >= maxBalls) return;
         Ball b = Instantiate(ballPrefab, position, Quaternion.identity);
         b.Init(velocity, inheritedGates);
+        b.Ignite(fireRemaining);
         balls.Add(b);
     }
 
@@ -217,6 +222,7 @@ public void ReachGoal()
         if (resultPanel) resultPanel.SetActive(true);
         if (resultText) resultText.text = message;
         if (nextButton) nextButton.gameObject.SetActive(won);
+        if (resultsScreen) resultsScreen.Play();
         RefreshUI();
     }
 

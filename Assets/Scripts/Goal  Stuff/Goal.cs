@@ -42,7 +42,7 @@ public class Goal : MonoBehaviour
             return;
         }
         if (health <= 0 || !ball.TryConsume()) return;
-        health--;
+        health = Mathf.Max(0, health - ball.HitDamage);
         RefreshLabel();
         if (health > 0) return;
         gameObject.SetActive(false);

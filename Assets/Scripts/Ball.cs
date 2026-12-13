@@ -17,8 +17,18 @@ public class Ball : MonoBehaviour
     readonly HashSet<Gate> passedGates = new HashSet<Gate>();
 
     public Vector2 PreviousPosition { get; private set; }
+    public float FireRemaining { get; private set; }
+    public bool IsBurning => FireRemaining > 0f;
+    public int HitDamage => IsBurning ? 2 : 1;
+
     public float Radius { get; private set; }
-    public void BeginStep() => PreviousPosition = rb.position;
+    public Vector2 IncomingVelocity { get; private set; }
+
+    public void BeginStep()
+    {
+        PreviousPosition = rb.position;
+        IncomingVelocity = rb.linearVelocity;
+    }
     public Rigidbody2D Body => rb;
     public IEnumerable<Gate> PassedGates => passedGates;
     
@@ -54,6 +64,8 @@ public class Ball : MonoBehaviour
         rb.linearVelocity = velocity;
     }
 
+    public void Ignite(float seconds) => FireRemaining = Mathf.Max(FireRemaining, seconds);
+
     public void LeaveGate(Gate gate) => passedGates.Remove(gate);
 
     public bool TryPass(Gate gate)
@@ -64,6 +76,7 @@ public class Ball : MonoBehaviour
     public void Step(float dt)
     {
         if (broken || returnAnimation) return;
+        FireRemaining = Mathf.Max(0f, FireRemaining - dt);
         life += dt;
         if (life >= maxLifetime)
         {
@@ -88,7 +101,9 @@ public class Ball : MonoBehaviour
         SpawnBounceParticles(collision); //Spawns bounce particles
         
         Block block = collision.collider.GetComponentInParent<Block>();
-        if (block) block.Hit();
+        if (block) block.Hit(HitDamage);
+        var rail = collision.collider.GetComponentInParent<RailBumper>();
+        if (rail && rail.isActiveAndEnabled) rail.Push(IncomingVelocity);
     }
 
     public void Break() => TryConsume();
