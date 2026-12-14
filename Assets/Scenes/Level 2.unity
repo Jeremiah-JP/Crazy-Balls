@@ -149,11 +149,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1869269537555474070, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.38
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1869269537555474070, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.42
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4778913079874026651, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_Color.b
@@ -237,11 +237,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6232457256374845369, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.65
+      value: -1.8
       objectReference: {fileID: 0}
     - target: {fileID: 6232457256374845369, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.8
+      value: -0.97
       objectReference: {fileID: 0}
     - target: {fileID: 6232457256374845369, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3097,7 +3097,7 @@ GameObject:
   - component: {fileID: 833185035}
   - component: {fileID: 833185036}
   m_Layer: 0
-  m_Name: Target - 10
+  m_Name: Target - 22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3112,8 +3112,8 @@ Transform:
   m_GameObject: {fileID: 833185031}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.11, y: -2.4, z: 0}
-  m_LocalScale: {x: 1.78, y: 1.37, z: 1}
+  m_LocalPosition: {x: -2.9923, y: -2.2823, z: 0}
+  m_LocalScale: {x: 2.015316, y: 1.605366, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 308897675}
@@ -3242,7 +3242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd4b8eeb1a4bc0a469889a4b7344dd17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Goal
-  health: 10
+  health: 22
   label: {fileID: 1249168891}
 --- !u!114 &833185036
 MonoBehaviour:
@@ -4217,7 +4217,7 @@ MonoBehaviour:
   stopRunButton: {fileID: 2004150803}
   levelHint: {fileID: 2076550713}
   goals: {fileID: 2076550712}
-  replayRunButton: {fileID: 0}
+  replayRunButton: {fileID: 2076550710}
   toolbar: {fileID: 2076550711}
 --- !u!114 &1089221843
 MonoBehaviour:
@@ -4593,7 +4593,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 10
+  m_text: 22
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6a1d3f5975459224ea0950d3727a44ee, type: 2}
   m_sharedMaterial: {fileID: 1935658910116961352, guid: 6a1d3f5975459224ea0950d3727a44ee, type: 2}
@@ -4982,11 +4982,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.43383235
+      value: -0.62
       objectReference: {fileID: 0}
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.226772
+      value: -0.35
       objectReference: {fileID: 0}
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4994,7 +4994,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6956635
+      value: 0.95371695
       objectReference: {fileID: 0}
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalRotation.x
@@ -5006,7 +5006,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.71836776
+      value: 0.3007058
       objectReference: {fileID: 0}
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5018,7 +5018,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5511394705349539269, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 91.84
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 5644046500767787256, guid: e366eb71636484f72995330f279d26d9, type: 3}
       propertyPath: m_Name
@@ -6876,11 +6876,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1869269537555474070, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1869269537555474070, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.99
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4910344722936834567, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: health
@@ -6896,11 +6896,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6232457256374845369, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.42
+      value: -1.2
       objectReference: {fileID: 0}
     - target: {fileID: 6232457256374845369, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.64
+      value: 1.22
       objectReference: {fileID: 0}
     - target: {fileID: 6232457256374845369, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7465,7 +7465,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6540867720049534642, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
       propertyPath: m_text
-      value: Turn a star tip to bank left. Catch the return with a double gate.
+      value: Turn the star to send fireballs back through the angled gate.
       objectReference: {fileID: 0}
     - target: {fileID: 6895515150691161093, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -7572,6 +7572,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
+--- !u!114 &2076550710 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2236367397508614550, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
+  m_PrefabInstance: {fileID: 2076550709}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &2076550711 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6310297399021940056, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
