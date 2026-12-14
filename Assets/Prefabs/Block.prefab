@@ -187,10 +187,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 5
+  cashReward: 0
   label: {fileID: 5221065541210605276}
   body: {fileID: 3929174692662924751}
   fullColor: {r: 0.81, g: 0.84, b: 0.87, a: 1}
   lowColor: {r: 0.42, g: 0.46, b: 0.51, a: 1}
+  sfxSource: {fileID: 0}
+  blockHitClip: {fileID: 8300000, guid: e2c2106d6dfcba043b0ec61305667b26, type: 3}
 --- !u!114 &-2260892991798062715
 MonoBehaviour:
   m_ObjectHideFlags: 0

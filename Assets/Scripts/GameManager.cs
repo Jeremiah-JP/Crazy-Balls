@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
     bool goalReached;
     bool landedThisShot;
     Vector2 landingPoint;
+    
+    //audio effects
 
     void Awake()
     {

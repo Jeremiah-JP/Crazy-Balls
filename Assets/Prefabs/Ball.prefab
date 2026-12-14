@@ -173,4 +173,7 @@ MonoBehaviour:
   minSpeed: 1.5
   maxSpeed: 20
   maxLifetime: 20
+  sfxSource: {fileID: 0}
+  wallHitClip: {fileID: 8300000, guid: 20071706a2eadb144818985238aa2e9e, type: 3}
+  railHitClip: {fileID: 8300000, guid: e2c2106d6dfcba043b0ec61305667b26, type: 3}
   bounceParticles: {fileID: 5747575311975339762, guid: c224734e9b8edab4aa840832b0219128, type: 3}

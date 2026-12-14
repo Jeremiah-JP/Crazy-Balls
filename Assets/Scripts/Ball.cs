@@ -10,6 +10,11 @@ public class Ball : MonoBehaviour
     public float minSpeed = 1.5f;
     public float maxSpeed = 20f;
     public float maxLifetime = 20f;
+    
+    // Audio variables
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip wallHitClip;
+    [SerializeField] private AudioClip railHitClip;
 
     Rigidbody2D rb;
     float life;
@@ -50,6 +55,7 @@ public class Ball : MonoBehaviour
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        sfxSource = GameObject.FindGameObjectWithTag("SFXSource").GetComponent<AudioSource>();
     }
 
     public void Init(Vector2 velocity, IEnumerable<Gate> inheritedGates)
@@ -97,13 +103,29 @@ public class Ball : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (broken || returnAnimation) return;
-        
+
         SpawnBounceParticles(collision); //Spawns bounce particles
-        
+
         Block block = collision.collider.GetComponentInParent<Block>();
-        if (block) block.Hit(HitDamage);
+        if (block)
+        {
+            block.Hit(HitDamage);
+        }
         var rail = collision.collider.GetComponentInParent<RailBumper>();
-        if (rail && rail.isActiveAndEnabled) rail.Push(IncomingVelocity);
+        if (rail && rail.isActiveAndEnabled)
+        {
+            if (sfxSource)
+            {
+                sfxSource.pitch = UnityEngine.Random.Range(0.92f, 1.08f);
+                sfxSource.PlayOneShot(railHitClip);
+            }
+            rail.Push(IncomingVelocity);
+        }
+        else if (sfxSource && !block && !rail)
+        {
+            sfxSource.pitch = UnityEngine.Random.Range(0.92f, 1.08f);
+            sfxSource.PlayOneShot(wallHitClip);
+        }
     }
 
     public void Break() => TryConsume();
