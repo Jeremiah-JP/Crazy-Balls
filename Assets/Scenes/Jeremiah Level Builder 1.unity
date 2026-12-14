@@ -489,6 +489,7 @@ GameObject:
   - component: {fileID: 95820655}
   - component: {fileID: 95820657}
   - component: {fileID: 95820658}
+  - component: {fileID: 95820659}
   m_Layer: 0
   m_Name: Funnel (1)
   m_TagString: Untagged
@@ -634,6 +635,21 @@ MonoBehaviour:
   slideSpeed: 7
   keepFasterSpeed: 0
   exitSpeed: 12
+--- !u!114 &95820659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 95820654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &99761268
 GameObject:
   m_ObjectHideFlags: 0
@@ -2513,6 +2529,7 @@ GameObject:
   - component: {fileID: 509865956}
   - component: {fileID: 509865958}
   - component: {fileID: 509865959}
+  - component: {fileID: 509865960}
   m_Layer: 0
   m_Name: Funnel
   m_TagString: Untagged
@@ -2658,6 +2675,21 @@ MonoBehaviour:
   slideSpeed: 7
   keepFasterSpeed: 0
   exitSpeed: 12
+--- !u!114 &509865960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509865955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2670,6 +2702,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2795,6 +2828,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e309485a929144f48997dc46ebc5814d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1 &553658408
 GameObject:
   m_ObjectHideFlags: 0
@@ -2974,6 +3019,8 @@ GameObject:
   - component: {fileID: 563594780}
   - component: {fileID: 563594782}
   - component: {fileID: 563594781}
+  - component: {fileID: 563594784}
+  - component: {fileID: 563594783}
   m_Layer: 0
   m_Name: Ceiling
   m_TagString: Untagged
@@ -3102,6 +3149,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &563594783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563594779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.05
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &563594784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563594779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -3719,7 +3796,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2066024960340685554, guid: 59d19d0d858ab400cbadf2db375fb60c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1812803547}
   m_SourcePrefab: {fileID: 100100000, guid: 59d19d0d858ab400cbadf2db375fb60c, type: 3}
 --- !u!4 &708971203 stripped
 Transform:
@@ -4031,6 +4111,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.41960785
       objectReference: {fileID: 0}
+    - target: {fileID: 9052841092782240986, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+      propertyPath: particleSize
+      value: 0.015
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4038,6 +4122,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3906164013402859211, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 781359750}
+    - targetCorrespondingSourceObject: {fileID: 3906164013402859211, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 781359755}
   m_SourcePrefab: {fileID: 100100000, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
 --- !u!4 &781359746 stripped
 Transform:
@@ -4060,6 +4147,21 @@ MonoBehaviour:
   slideSpeed: 8
   keepFasterSpeed: 0
   exitSpeed: 10
+--- !u!114 &781359755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483887760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.05
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &785287967
 GameObject:
   m_ObjectHideFlags: 0
@@ -4300,6 +4402,8 @@ GameObject:
   - component: {fileID: 830181714}
   - component: {fileID: 830181716}
   - component: {fileID: 830181715}
+  - component: {fileID: 830181718}
+  - component: {fileID: 830181717}
   m_Layer: 0
   m_Name: Right boundary
   m_TagString: Untagged
@@ -4428,6 +4532,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &830181717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830181713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.05
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &830181718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830181713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &833185031
 GameObject:
   m_ObjectHideFlags: 0
@@ -4867,10 +5001,17 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.41960785
       objectReference: {fileID: 0}
+    - target: {fileID: 9052841092782240986, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+      propertyPath: particleSize
+      value: 0.015
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3906164013402859211, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1138267844}
   m_SourcePrefab: {fileID: 100100000, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
 --- !u!4 &915791932 stripped
 Transform:
@@ -4953,10 +5094,20 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.41960785
       objectReference: {fileID: 0}
+    - target: {fileID: 9052841092782240986, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+      propertyPath: particleSize
+      value: 0.015
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3906164013402859211, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1556187713}
+    - targetCorrespondingSourceObject: {fileID: 3906164013402859211, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1556187712}
   m_SourcePrefab: {fileID: 100100000, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
 --- !u!1 &1031821546
 GameObject:
@@ -5662,6 +5813,7 @@ MonoBehaviour:
   shotsText: {fileID: 1713788347}
   resultText: {fileID: 2128810466}
   resultPanel: {fileID: 1463685576}
+  resultsScreen: {fileID: 0}
   nextButton: {fileID: 1552706263}
 --- !u!4 &1089221841
 Transform:
@@ -5708,6 +5860,7 @@ MonoBehaviour:
   buyButton: {fileID: 502634944}
   launchButton: {fileID: 860777636}
   testButton: {fileID: 1175309452}
+  stopRunButton: {fileID: 0}
   levelHint: {fileID: 1087817870}
   goals: {fileID: 1556074655}
   replayRunButton: {fileID: 1338931175}
@@ -5871,6 +6024,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1120536005}
   m_CullTransparentMesh: 1
+--- !u!1 &1138267839 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3906164013402859211, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+  m_PrefabInstance: {fileID: 915791931}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1138267844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1138267839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.05
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1148786440
 GameObject:
   m_ObjectHideFlags: 0
@@ -6493,6 +6666,7 @@ GameObject:
   - component: {fileID: 1190584542}
   - component: {fileID: 1190584544}
   - component: {fileID: 1190584543}
+  - component: {fileID: 1190584545}
   m_Layer: 0
   m_Name: BottomGoal Wall
   m_TagString: Untagged
@@ -6621,6 +6795,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1190584545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1190584541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1211370321
 GameObject:
   m_ObjectHideFlags: 0
@@ -9481,6 +9670,41 @@ MonoBehaviour:
   ballsToSave: 6
   earnStagger: 0.3
   pitchStep: 0.12
+--- !u!1 &1556187706 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3906164013402859211, guid: 82d5569dc80f14279af7d9601406cd58, type: 3}
+  m_PrefabInstance: {fileID: 938168427}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1556187712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556187706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.05
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &1556187713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556187706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.05
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1557162518
 GameObject:
   m_ObjectHideFlags: 0
@@ -10773,6 +10997,8 @@ GameObject:
   - component: {fileID: 1783753398}
   - component: {fileID: 1783753400}
   - component: {fileID: 1783753399}
+  - component: {fileID: 1783753402}
+  - component: {fileID: 1783753401}
   m_Layer: 0
   m_Name: Left boundary
   m_TagString: Untagged
@@ -10901,6 +11127,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1783753401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783753397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.05
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &1783753402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783753397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1785249728
 GameObject:
   m_ObjectHideFlags: 0
@@ -11038,6 +11294,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1785249728}
   m_CullTransparentMesh: 1
+--- !u!1 &1812803542 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2066024960340685554, guid: 59d19d0d858ab400cbadf2db375fb60c, type: 3}
+  m_PrefabInstance: {fileID: 708971202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1812803547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812803542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.025
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1826058939
 GameObject:
   m_ObjectHideFlags: 0
@@ -11765,6 +12041,7 @@ GameObject:
   - component: {fileID: 1983120721}
   - component: {fileID: 1983120723}
   - component: {fileID: 1983120724}
+  - component: {fileID: 1983120725}
   m_Layer: 0
   m_Name: Funnel (2)
   m_TagString: Untagged
@@ -11909,6 +12186,21 @@ MonoBehaviour:
   slideSpeed: 7
   keepFasterSpeed: 0
   exitSpeed: 10
+--- !u!114 &1983120725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1983120720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2041511203
 GameObject:
   m_ObjectHideFlags: 0
@@ -11920,6 +12212,7 @@ GameObject:
   - component: {fileID: 2041511204}
   - component: {fileID: 2041511206}
   - component: {fileID: 2041511205}
+  - component: {fileID: 2041511207}
   m_Layer: 0
   m_Name: TopGoal Wall
   m_TagString: Untagged
@@ -12048,6 +12341,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2041511207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041511203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: facf114876ece1e4aa24940d5de2349a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceEffect
+  particleSize: 0.015
+  overrideColor: 0
+  customColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2058929997
 GameObject:
   m_ObjectHideFlags: 0
