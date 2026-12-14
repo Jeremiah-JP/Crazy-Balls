@@ -143,6 +143,7 @@ public class GameManager : MonoBehaviour
             State = GameState.Won;
             if (!puzzle.IsTestRun)
             {
+                CameraShake.Shake(0.05f, 0.01f);
                 string clearMessage = puzzle.Clear(RemainingBalls); //Records the puzzle clear message //for UI consistency
                 RecallAllBalls(); //Plays animation of balls returning to launcher
                 StartCoroutine(ShowResultsDelayed(1.6f,clearMessage)); //Shows stats summary
