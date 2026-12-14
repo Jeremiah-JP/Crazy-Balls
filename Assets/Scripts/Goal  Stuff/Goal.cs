@@ -7,6 +7,9 @@ public class Goal : MonoBehaviour
 {
     [InspectorName("Target Health"), Range(1, 500)] public int health = 1;
     public TMP_Text label;
+    //audio effects
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip destroyClip;
 
     int initialHealth;
 
@@ -22,6 +25,7 @@ public class Goal : MonoBehaviour
         if (!Application.isPlaying) return;
         initialHealth = health;
         GetComponent<Collider2D>().isTrigger = true;
+        sfxSource = GameObject.FindGameObjectWithTag("SFXSource").GetComponent<AudioSource>();
         RefreshLabel();
     }
 
@@ -47,6 +51,11 @@ public class Goal : MonoBehaviour
         RefreshLabel();
         if (health > 0) return;
         gameObject.SetActive(false);
+        if (sfxSource) //play sound
+        {
+            sfxSource.pitch = UnityEngine.Random.Range(0.92f, 1.08f);
+            sfxSource.PlayOneShot(destroyClip);
+        }
         game.TargetDestroyed();
     }
 
