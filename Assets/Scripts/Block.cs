@@ -12,7 +12,7 @@ public class Block : MonoBehaviour
     public Color fullColor = new Color(0.81f, 0.84f, 0.87f);
     public Color lowColor = new Color(0.42f, 0.46f, 0.51f);
     // Audio variables
-    [FormerlySerializedAs("audioSource")] [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip blockHitClip;
 
     int maxHealth;

@@ -3293,6 +3293,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Goal
   health: 10
   label: {fileID: 1249168891}
+  sfxSource: {fileID: 0}
+  destroyClip: {fileID: 8300000, guid: d4b11d7cba902b947ad6c7b4bfc1df59, type: 3}
 --- !u!114 &833185036
 MonoBehaviour:
   m_ObjectHideFlags: 0
