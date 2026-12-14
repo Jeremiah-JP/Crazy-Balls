@@ -1668,6 +1668,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1793,6 +1794,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e309485a929144f48997dc46ebc5814d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1 &557364002
 GameObject:
   m_ObjectHideFlags: 0
@@ -3453,6 +3466,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   multiplier: 1
+  alternateExits: 0
+  fireSeconds: 0
   spreadAngle: 3
   body: {fileID: 1031821549}
   label: {fileID: 0}
@@ -3999,6 +4014,7 @@ MonoBehaviour:
   shotsText: {fileID: 1713788347}
   resultText: {fileID: 2128810466}
   resultPanel: {fileID: 1463685576}
+  resultsScreen: {fileID: 0}
   nextButton: {fileID: 1552706263}
 --- !u!4 &1089221841
 Transform:
@@ -4033,13 +4049,21 @@ MonoBehaviour:
   gatePrice: 4
   clearReward: 4
   gateTemplate: {fileID: 1699905362}
+  splitterTemplate: {fileID: 0}
+  splitterPrice: 2
+  buySplitterButton: {fileID: 0}
+  fireGateTemplate: {fileID: 0}
+  fireGatePrice: 3
+  buyFireGateButton: {fileID: 0}
   targets:
   - {fileID: 1344867970}
   setup: {fileID: 1089221843}
   buyButton: {fileID: 502634944}
   launchButton: {fileID: 860777636}
   testButton: {fileID: 1354822137}
+  stopRunButton: {fileID: 0}
   levelHint: {fileID: 1087817870}
+  goals: {fileID: 0}
   replayRunButton: {fileID: 1338931175}
   toolbar: {fileID: 194672084}
 --- !u!114 &1089221843
@@ -4059,8 +4083,6 @@ MonoBehaviour:
   reflectors: []
   movableObstacles:
   - {fileID: 1655812436}
-  rotateLeft: {fileID: 1354660772}
-  rotateRight: {fileID: 99761269}
   placementArea:
     serializedVersion: 2
     x: -7.9
@@ -6769,6 +6791,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   multiplier: 2
+  alternateExits: 0
+  fireSeconds: 0
   spreadAngle: 3
   body: {fileID: 1699905361}
   label: {fileID: 308897676}

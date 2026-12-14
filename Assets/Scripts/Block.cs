@@ -33,6 +33,7 @@ public class Block : MonoBehaviour
     public void Hit(int damage)
     {
         if (Destroyed) return;
+        CameraShake.Shake(0.04f, 0.03f);
         health = Mathf.Max(0, health - damage);
         Refresh();
         if (Destroyed) gameObject.SetActive(false);

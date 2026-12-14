@@ -43,6 +43,7 @@ public class Goal : MonoBehaviour
         }
         if (health <= 0 || !ball.TryConsume()) return;
         health = Mathf.Max(0, health - ball.HitDamage);
+        CameraShake.Shake(0.06f, 0.05f);
         RefreshLabel();
         if (health > 0) return;
         gameObject.SetActive(false);
