@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
+    - target: {fileID: 2267842765071324198, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
+      propertyPath: particleSize
+      value: 0.025
+      objectReference: {fileID: 0}
     - target: {fileID: 4778913079874026651, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_Color.b
       value: 0.8
@@ -158,9 +162,6 @@ PrefabInstance:
     - target: {fileID: 4778913079874026651, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_Color.r
       value: 0.72156864
-    - target: {fileID: 2267842765071324198, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
-      propertyPath: particleSize
-      value: 0.025
       objectReference: {fileID: 0}
     - target: {fileID: 4910344722936834567, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: health
@@ -7103,6 +7104,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
+    - target: {fileID: 2267842765071324198, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
+      propertyPath: particleSize
+      value: 0.025
+      objectReference: {fileID: 0}
     - target: {fileID: 4778913079874026651, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_Color.b
       value: 0.8
@@ -7114,9 +7119,6 @@ PrefabInstance:
     - target: {fileID: 4778913079874026651, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_Color.r
       value: 0.72156864
-    - target: {fileID: 2267842765071324198, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
-      propertyPath: particleSize
-      value: 0.025
       objectReference: {fileID: 0}
     - target: {fileID: 4910344722936834567, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: health
@@ -7477,6 +7479,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
+    - target: {fileID: 2267842765071324198, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
+      propertyPath: particleSize
+      value: 0.025
+      objectReference: {fileID: 0}
     - target: {fileID: 4778913079874026651, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_Color.b
       value: 0.8
@@ -7488,9 +7494,6 @@ PrefabInstance:
     - target: {fileID: 4778913079874026651, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: m_Color.r
       value: 0.72156864
-    - target: {fileID: 2267842765071324198, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
-      propertyPath: particleSize
-      value: 0.025
       objectReference: {fileID: 0}
     - target: {fileID: 4910344722936834567, guid: 8a7ea0487f0164e2083e5d1d6745ff3d, type: 3}
       propertyPath: health

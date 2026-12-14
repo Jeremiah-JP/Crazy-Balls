@@ -4217,7 +4217,7 @@ MonoBehaviour:
   stopRunButton: {fileID: 2004150803}
   levelHint: {fileID: 2076550713}
   goals: {fileID: 2076550712}
-  replayRunButton: {fileID: 2076550710}
+  replayRunButton: {fileID: 0}
   toolbar: {fileID: 2076550711}
 --- !u!114 &1089221843
 MonoBehaviour:
@@ -7572,17 +7572,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
---- !u!114 &2076550710 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2236367397508614550, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
-  m_PrefabInstance: {fileID: 2076550709}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &2076550711 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6310297399021940056, guid: 13496ee18b1e24ca7a2befb77b6a8599, type: 3}
